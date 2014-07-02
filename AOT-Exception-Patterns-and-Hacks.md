@@ -54,7 +54,7 @@ static void _CompilerHint()
     new MyImpl().MyMethod(default(int));
 }
 
-static void Main(string[] args)
+void Awake()
 {
     IMyInterface intf = new MyImpl();
     intf.MyMethod(100); // Struct but not dead

@@ -1185,6 +1185,14 @@ public class UniRx.MainThreadDispatcher
 
 ```
 
+Static Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `String` | InstanceName |  | 
+| `Boolean` | IsInitialized |  | 
+
+
 Static Methods
 
 | Type | Name | Summary | 
@@ -2265,6 +2273,13 @@ public class UniRx.ScenePlaybackDetector
 
 ```
 
+Static Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | IsPlaying |  | 
+
+
 Static Methods
 
 | Type | Name | Summary | 
@@ -2321,6 +2336,18 @@ Methods
 public static class UniRx.Scheduler
 
 ```
+
+Static Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | IsCurrentThreadSchedulerScheduleRequired |  | 
+| `IScheduler` | MainThread | Unity native MainThread Queue Scheduler. Run on mainthread and delayed on coroutine update loop, elapsed time is calculated based on Time.time. | 
+| `IScheduler` | MainThreadEndOfFrame | Run on end of frame mainthread, delay elapsed time is calculated based on Time.deltaTime. | 
+| `IScheduler` | MainThreadFixedUpdate | Run on fixed update mainthread, delay elapsed time is calculated based on Time.fixedTime. | 
+| `IScheduler` | MainThreadIgnoreTimeScale | Another MainThread scheduler, delay elapsed time is calculated based on Time.unscaledDeltaTime. | 
+| `DateTimeOffset` | Now |  | 
+
 
 Static Methods
 
@@ -2800,6 +2827,13 @@ Methods
 | `Boolean` | Equals(`Object` obj) |  | 
 | `Int32` | GetHashCode() |  | 
 | `String` | ToString() |  | 
+
+
+Static Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Unit` | Default |  | 
 
 
 ## `UnityEqualityComparer`

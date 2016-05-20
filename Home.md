@@ -1,16 +1,16 @@
 References
 ===
 
-[UniRx](../UniRx)
+[UniRx](UniRx)
 ---
 Main namespace.  
-See: [Observable](../UniRx#observable) for search operators.
+See: [Observable](UniRx#observable) for search operators.
 
-[UniRx.Diagnostics](../UniRx.Diagnostics)
+[UniRx.Diagnostics](UniRx.Diagnostics)
 ---
 Observable Logger.
 
-[UniRx.Triggers](../UniRx.Triggers)
+[UniRx.Triggers](UniRx.Triggers)
 ---
 ObservableTriggers.  
-See: [ObservableTriggerExtensions](../UniRx.Triggers#observabletriggerextensions)
+See: [ObservableTriggerExtensions](UniRx.Triggers#observabletriggerextensions)

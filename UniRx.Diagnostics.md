@@ -92,6 +92,13 @@ Methods
 | `IDisposable` | Subscribe(`IObserver<LogEntry>` observer) |  | 
 
 
+Static Fields
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `ObservableLogger` | Listener |  | 
+
+
 Static Methods
 
 | Type | Name | Summary | 

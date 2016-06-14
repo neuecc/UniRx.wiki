@@ -1,6 +1,7 @@
 # References
 
  - See: [UniRx.Observable](UniRx#observable) for search operators.
+    - lack of operators by comparison with Rx.NET, see [Rx.NET operators not implemented yet](https://github.com/neuecc/UniRx/issues/105) isseus.
  - See: [UniRx.Triggers.ObservableTriggerExtensions](UniRx.Triggers#observabletriggerextensions) for search ObservableTriggers.
 
 ## [UniRx](UniRx)

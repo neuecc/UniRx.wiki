@@ -1,7 +1,7 @@
 ## `LogEntry`
 
 ```csharp
-public class UniRx.Diagnostics.LogEntry
+public struct UniRx.Diagnostics.LogEntry
 
 ```
 
@@ -75,6 +75,21 @@ Methods
 | `void` | Raw(`LogEntry` logEntry) | Publish raw LogEntry. | 
 | `void` | Warning(`Object` message, `Object` context = null) |  | 
 | `void` | WarningFormat(`String` format, `Object[]` args) |  | 
+
+
+## `ObservableDebugExtensions`
+
+```csharp
+public static class UniRx.Diagnostics.ObservableDebugExtensions
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IObservable<T>` | Debug(this `IObservable<T>` source, `String` label = null) |  | 
+| `IObservable<T>` | Debug(this `IObservable<T>` source, `Logger` logger) |  | 
 
 
 ## `ObservableLogger`

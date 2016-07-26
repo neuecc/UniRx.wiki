@@ -21,6 +21,31 @@ Static Methods
 | `IEnumerable<T>` | AsSafeEnumerable(this `IEnumerable<T>` source) |  | 
 
 
+## `AsyncMessageBroker`
+
+In-Memory PubSub filtered by Type.
+```csharp
+public class UniRx.AsyncMessageBroker
+    : IAsyncMessageBroker, IAsyncMessagePublisher, IAsyncMessageReceiver, IDisposable
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | Dispose() |  | 
+| `IObservable<Unit>` | PublishAsync(`T` message) |  | 
+| `IDisposable` | Subscribe(`Func<T, IObservable<Unit>>` asyncMessageReceiver) |  | 
+
+
+Static Fields
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IAsyncMessageBroker` | Default | AsyncMessageBroker in Global scope. | 
+
+
 ## `AsyncOperationExtensions`
 
 ```csharp
@@ -34,6 +59,66 @@ Static Methods
 | --- | --- | --- | 
 | `IObservable<T>` | AsAsyncOperationObservable(this `T` asyncOperation, `IProgress<Single>` progress = null) |  | 
 | `IObservable<AsyncOperation>` | AsObservable(this `AsyncOperation` asyncOperation, `IProgress<Single>` progress = null) | If you needs return value, use AsAsyncOperationObservable instead. | 
+
+
+## `AsyncReactiveCommand`
+
+Variation of ReactiveCommand, when executing command then CanExecute = false after CanExecute = true.
+```csharp
+public class UniRx.AsyncReactiveCommand
+    : AsyncReactiveCommand<Unit>, IAsyncReactiveCommand<Unit>
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IDisposable` | Execute() |  | 
+
+
+## `AsyncReactiveCommand<T>`
+
+Variation of ReactiveCommand, canExecute is changed when executing command then CanExecute = false after CanExecute = true.
+```csharp
+public class UniRx.AsyncReactiveCommand<T>
+    : IAsyncReactiveCommand<T>
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IReadOnlyReactiveProperty<Boolean>` | CanExecute |  | 
+| `Boolean` | IsDisposed |  | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IDisposable` | Execute(`T` parameter) | Push parameter to subscribers when CanExecute. | 
+| `IDisposable` | Subscribe(`Func<T, IObservable<Unit>>` asyncAction) | Subscribe execute. | 
+
+
+## `AsyncReactiveCommandExtensions`
+
+```csharp
+public static class UniRx.AsyncReactiveCommandExtensions
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IDisposable` | BindTo(this `AsyncReactiveCommand<Unit>` command, `Button` button) | Bind AsyncRaectiveCommand to button's interactable and onClick. | 
+| `IDisposable` | BindToOnClick(this `AsyncReactiveCommand<Unit>` command, `Button` button, `Func<Unit, IObservable<Unit>>` asyncOnClick) | Bind AsyncRaectiveCommand to button's interactable and onClick and register async action to command. | 
+| `IDisposable` | BindToOnClick(this `Button` button, `Func<Unit, IObservable<Unit>>` asyncOnClick) | Bind AsyncRaectiveCommand to button's interactable and onClick and register async action to command. | 
+| `IDisposable` | BindToOnClick(this `Button` button, `IReactiveProperty<Boolean>` sharedCanExecuteSource, `Func<Unit, IObservable<Unit>>` asyncOnClick) | Bind AsyncRaectiveCommand to button's interactable and onClick and register async action to command. | 
+| `AsyncReactiveCommand` | ToAsyncReactiveCommand(this `IReactiveProperty<Boolean>` sharedCanExecuteSource) |  | 
+| `AsyncReactiveCommand<T>` | ToAsyncReactiveCommand(this `IReactiveProperty<Boolean>` sharedCanExecuteSource) |  | 
 
 
 ## `AsyncSubject<T>`
@@ -629,6 +714,91 @@ Static Methods
 | `YieldInstruction` | GetYieldInstruction(this `FrameCountType` frameCountType) |  | 
 
 
+## `FrameInterval<T>`
+
+Represents a value associated with time interval information.  The time interval can represent the time it took to produce the value, the interval relative to a previous value, the value's delivery time relative to a base, etc.
+```csharp
+public struct UniRx.FrameInterval<T>
+    : IEquatable<FrameInterval<T>>
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Int32` | Interval | Gets the interval. | 
+| `T` | Value | Gets the value. | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | Equals(`FrameInterval<T>` other) | Determines whether the current FrameInterval<T> value has the same Value and Interval as a specified FrameInterval<T> value. | 
+| `Boolean` | Equals(`Object` obj) | Determines whether the current FrameInterval<T> value has the same Value and Interval as a specified FrameInterval<T> value. | 
+| `Int32` | GetHashCode() | Returns the hash code for the current FrameInterval<T> value. | 
+| `String` | ToString() | Returns a string representation of the current FrameInterval<T> value. | 
+
+
+## `IAsyncMessageBroker`
+
+```csharp
+public interface UniRx.IAsyncMessageBroker
+    : IAsyncMessagePublisher, IAsyncMessageReceiver
+
+```
+
+## `IAsyncMessagePublisher`
+
+```csharp
+public interface UniRx.IAsyncMessagePublisher
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IObservable<Unit>` | PublishAsync(`T` message) |  | 
+
+
+## `IAsyncMessageReceiver`
+
+```csharp
+public interface UniRx.IAsyncMessageReceiver
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IDisposable` | Subscribe(`Func<T, IObservable<Unit>>` asyncMessageReceiver) |  | 
+
+
+## `IAsyncReactiveCommand<T>`
+
+```csharp
+public interface UniRx.IAsyncReactiveCommand<T>
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IReadOnlyReactiveProperty<Boolean>` | CanExecute |  | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IDisposable` | Execute(`T` parameter) |  | 
+| `IDisposable` | Subscribe(`Func<T, IObservable<Unit>>` asyncAction) |  | 
+
+
 ## `ICancelable`
 
 ```csharp
@@ -694,6 +864,14 @@ Properties
 
 ```csharp
 public interface UniRx.IMessageBroker
+    : IMessagePublisher, IMessageReceiver
+
+```
+
+## `IMessagePublisher`
+
+```csharp
+public interface UniRx.IMessagePublisher
 
 ```
 
@@ -702,6 +880,19 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `void` | Publish(`T` message) |  | 
+
+
+## `IMessageReceiver`
+
+```csharp
+public interface UniRx.IMessageReceiver
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
 | `IObservable<T>` | Receive() |  | 
 
 
@@ -830,6 +1021,7 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `void` | Awake() |  | 
+| `void` | ForceInitialize(`Object` argument) |  | 
 | `void` | InitializeCore() |  | 
 | `void` | RegisterParent(`IPresenter` parent) |  | 
 | `void` | StartCapturePhase() |  | 
@@ -1254,7 +1446,7 @@ Enum
 | `2` | EndOfFrame |  | 
 | `3` | GameObjectUpdate |  | 
 | `4` | LateUpdate |  | 
-| `5` | AfterUpdate | Same as Update | 
+| `5` | AfterUpdate | [Obsolete]Same as Update | 
 
 
 ## `MessageBroker`
@@ -1262,7 +1454,7 @@ Enum
 In-Memory PubSub filtered by Type.
 ```csharp
 public class UniRx.MessageBroker
-    : IMessageBroker, IDisposable
+    : IMessageBroker, IMessagePublisher, IMessageReceiver, IDisposable
 
 ```
 
@@ -1409,6 +1601,10 @@ Static Methods
 | `IObservable<T>` | AsObservable(this `IObservable<T>` source) |  | 
 | `IObservable<Unit>` | AsSingleUnitObservable(this `IObservable<T>` source) |  | 
 | `IObservable<Unit>` | AsUnitObservable(this `IObservable<T>` source) |  | 
+| `IObservable<IList<T>>` | BatchFrame(this `IObservable<T>` source) | Wait command in during target frame counts. Default raise same frame of end(frameCount = 0, frameCountType = EndOfFrame). | 
+| `IObservable<IList<T>>` | BatchFrame(this `IObservable<T>` source, `Int32` frameCount, `FrameCountType` frameCountType) | Wait command in during target frame counts. Default raise same frame of end(frameCount = 0, frameCountType = EndOfFrame). | 
+| `IObservable<Unit>` | BatchFrame(this `IObservable<Unit>` source) | Wait command in during target frame counts. Default raise same frame of end(frameCount = 0, frameCountType = EndOfFrame). | 
+| `IObservable<Unit>` | BatchFrame(this `IObservable<Unit>` source, `Int32` frameCount, `FrameCountType` frameCountType) | Wait command in during target frame counts. Default raise same frame of end(frameCount = 0, frameCountType = EndOfFrame). | 
 | `IObservable<IList<T>>` | Buffer(this `IObservable<T>` source, `Int32` count) |  | 
 | `IObservable<IList<T>>` | Buffer(this `IObservable<T>` source, `Int32` count, `Int32` skip) |  | 
 | `IObservable<IList<T>>` | Buffer(this `IObservable<T>` source, `TimeSpan` timeSpan) |  | 
@@ -1492,6 +1688,8 @@ Static Methods
 | `IObservable<T>` | FirstOrDefault(this `IObservable<T>` source, `Func<T, Boolean>` predicate) |  | 
 | `IObservable<Unit>` | ForEachAsync(this `IObservable<T>` source, `Action<T>` onNext) |  | 
 | `IObservable<Unit>` | ForEachAsync(this `IObservable<T>` source, `Action<T, Int32>` onNext) |  | 
+| `IObservable<FrameInterval<T>>` | FrameInterval(this `IObservable<T>` source) |  | 
+| `IObservable<TimeInterval<T>>` | FrameTimeInterval(this `IObservable<T>` source, `Boolean` ignoreTimeScale = False) |  | 
 | `Func<IObservable<TResult>>` | FromAsyncPattern(`Func<AsyncCallback, Object, IAsyncResult>` begin, `Func<IAsyncResult, TResult>` end) |  | 
 | `Func<T1, IObservable<TResult>>` | FromAsyncPattern(`Func<T1, AsyncCallback, Object, IAsyncResult>` begin, `Func<IAsyncResult, TResult>` end) |  | 
 | `Func<T1, T2, IObservable<TResult>>` | FromAsyncPattern(`Func<T1, T2, AsyncCallback, Object, IAsyncResult>` begin, `Func<IAsyncResult, TResult>` end) |  | 
@@ -1499,15 +1697,18 @@ Static Methods
 | `Func<T1, IObservable<Unit>>` | FromAsyncPattern(`Func<T1, AsyncCallback, Object, IAsyncResult>` begin, `Action<IAsyncResult>` end) |  | 
 | `Func<T1, T2, IObservable<Unit>>` | FromAsyncPattern(`Func<T1, T2, AsyncCallback, Object, IAsyncResult>` begin, `Action<IAsyncResult>` end) |  | 
 | `IObservable<Unit>` | FromCoroutine(`Func<IEnumerator>` coroutine, `Boolean` publishEveryYield = False) | From has no callback coroutine to IObservable. If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
+| `IObservable<Unit>` | FromCoroutine(`Func<CancellationToken, IEnumerator>` coroutine, `Boolean` publishEveryYield = False) | From has no callback coroutine to IObservable. If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
 | `IObservable<T>` | FromCoroutine(`Func<IObserver<T>, IEnumerator>` coroutine) | From has no callback coroutine to IObservable. If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
 | `IObservable<T>` | FromCoroutine(`Func<IObserver<T>, CancellationToken, IEnumerator>` coroutine) | From has no callback coroutine to IObservable. If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
 | `IObservable<T>` | FromCoroutineValue(`Func<IEnumerator>` coroutine, `Boolean` nullAsNextUpdate = True) |  | 
+| `IObservable<T>` | FromCoroutineValue(`Func<CancellationToken, IEnumerator>` coroutine, `Boolean` nullAsNextUpdate = True) |  | 
 | `IObservable<Unit>` | FromEvent(`Func<Action, TDelegate>` conversion, `Action<TDelegate>` addHandler, `Action<TDelegate>` removeHandler) |  | 
 | `IObservable<TEventArgs>` | FromEvent(`Func<Action<TEventArgs>, TDelegate>` conversion, `Action<TDelegate>` addHandler, `Action<TDelegate>` removeHandler) |  | 
 | `IObservable<Unit>` | FromEvent(`Action<Action>` addHandler, `Action<Action>` removeHandler) |  | 
 | `IObservable<T>` | FromEvent(`Action<Action<T>>` addHandler, `Action<Action<T>>` removeHandler) |  | 
 | `IObservable<EventPattern<TEventArgs>>` | FromEventPattern(`Func<EventHandler<TEventArgs>, TDelegate>` conversion, `Action<TDelegate>` addHandler, `Action<TDelegate>` removeHandler) |  | 
 | `IObservable<Unit>` | FromMicroCoroutine(`Func<IEnumerator>` coroutine, `Boolean` publishEveryYield = False, `FrameCountType` frameCountType = Update) | MicroCoroutine is lightweight, fast coroutine dispatcher.  IEnumerator supports only yield return null.  If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
+| `IObservable<Unit>` | FromMicroCoroutine(`Func<CancellationToken, IEnumerator>` coroutine, `Boolean` publishEveryYield = False, `FrameCountType` frameCountType = Update) | MicroCoroutine is lightweight, fast coroutine dispatcher.  IEnumerator supports only yield return null.  If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
 | `IObservable<T>` | FromMicroCoroutine(`Func<IObserver<T>, IEnumerator>` coroutine, `FrameCountType` frameCountType = Update) | MicroCoroutine is lightweight, fast coroutine dispatcher.  IEnumerator supports only yield return null.  If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
 | `IObservable<T>` | FromMicroCoroutine(`Func<IObserver<T>, CancellationToken, IEnumerator>` coroutine, `FrameCountType` frameCountType = Update) | MicroCoroutine is lightweight, fast coroutine dispatcher.  IEnumerator supports only yield return null.  If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
 | `IObservable<IGroupedObservable<TKey, TSource>>` | GroupBy(this `IObservable<TSource>` source, `Func<TSource, TKey>` keySelector) |  | 
@@ -1580,11 +1781,13 @@ Static Methods
 | `IConnectableObservable<T>` | Replay(this `IObservable<T>` source, `Int32` bufferSize, `TimeSpan` window, `IScheduler` scheduler) |  | 
 | `IObservable<TSource>` | Retry(this `IObservable<TSource>` source) |  | 
 | `IObservable<TSource>` | Retry(this `IObservable<TSource>` source, `Int32` retryCount) |  | 
-| `IObservable<T>` | Return(`T` value) |  | 
-| `IObservable<T>` | Return(`T` value, `IScheduler` scheduler) |  | 
-| `IObservable<Unit>` | ReturnUnit() | Same as Observable.Return(Unit.Default); | 
-| `IObservable<T>` | Sample(this `IObservable<T>` source, `TimeSpan` interval) |  | 
+| `IObservable<T>` | Return(`T` value) | Return single sequence Immediately, optimized for Unit(no allocate memory). | 
+| `IObservable<T>` | Return(`T` value, `IScheduler` scheduler) | Return single sequence Immediately, optimized for Unit(no allocate memory). | 
+| `IObservable<Unit>` | Return(`Unit` value) | Return single sequence Immediately, optimized for Unit(no allocate memory). | 
+| `IObservable<Boolean>` | Return(`Boolean` value) | Return single sequence Immediately, optimized for Unit(no allocate memory). | 
+| `IObservable<Unit>` | ReturnUnit() | Same as Observable.Return(Unit.Default); but no allocate memory. | 
 | `IObservable<T>` | Sample(this `IObservable<T>` source, `TimeSpan` interval, `IScheduler` scheduler) |  | 
+| `IObservable<T>` | Sample(this `IObservable<T>` source, `TimeSpan` interval) |  | 
 | `IObservable<T>` | SampleFrame(this `IObservable<T>` source, `Int32` frameCount, `FrameCountType` frameCountType = Update) |  | 
 | `IObservable<TSource>` | Scan(this `IObservable<TSource>` source, `Func<TSource, TSource, TSource>` accumulator) |  | 
 | `IObservable<TAccumulate>` | Scan(this `IObservable<TSource>` source, `TAccumulate` seed, `Func<TAccumulate, TSource, TAccumulate>` accumulator) |  | 
@@ -1621,10 +1824,10 @@ Static Methods
 | `IObservable<Unit>` | Start(`Action` action, `TimeSpan` timeSpan) |  | 
 | `IObservable<Unit>` | Start(`Action` action, `IScheduler` scheduler) |  | 
 | `IObservable<Unit>` | Start(`Action` action, `TimeSpan` timeSpan, `IScheduler` scheduler) |  | 
+| `Coroutine` | StartAsCoroutine(this `IObservable<T>` source, `Action<T>` onResult, `Action<Exception>` onError, `CancellationToken` cancel = null) |  | 
 | `Coroutine` | StartAsCoroutine(this `IObservable<T>` source, `CancellationToken` cancel = null) |  | 
 | `Coroutine` | StartAsCoroutine(this `IObservable<T>` source, `Action<T>` onResult, `CancellationToken` cancel = null) |  | 
 | `Coroutine` | StartAsCoroutine(this `IObservable<T>` source, `Action<Exception>` onError, `CancellationToken` cancel = null) |  | 
-| `Coroutine` | StartAsCoroutine(this `IObservable<T>` source, `Action<T>` onResult, `Action<Exception>` onError, `CancellationToken` cancel = null) |  | 
 | `IObservable<T>` | StartWith(this `IObservable<T>` source, `T` value) |  | 
 | `IObservable<T>` | StartWith(this `IObservable<T>` source, `Func<T>` valueFactory) |  | 
 | `IObservable<T>` | StartWith(this `IObservable<T>` source, `T[]` values) |  | 
@@ -1640,9 +1843,9 @@ Static Methods
 | `IObservable<T>` | Take(this `IObservable<T>` source, `Int32` count) |  | 
 | `IObservable<T>` | Take(this `IObservable<T>` source, `TimeSpan` duration) |  | 
 | `IObservable<T>` | Take(this `IObservable<T>` source, `TimeSpan` duration, `IScheduler` scheduler) |  | 
+| `IObservable<T>` | TakeLast(this `IObservable<T>` source, `TimeSpan` duration, `IScheduler` scheduler) |  | 
 | `IObservable<T>` | TakeLast(this `IObservable<T>` source, `Int32` count) |  | 
 | `IObservable<T>` | TakeLast(this `IObservable<T>` source, `TimeSpan` duration) |  | 
-| `IObservable<T>` | TakeLast(this `IObservable<T>` source, `TimeSpan` duration, `IScheduler` scheduler) |  | 
 | `IObservable<T>` | TakeUntil(this `IObservable<T>` source, `IObservable<TOther>` other) |  | 
 | `IObservable<T>` | TakeUntilDestroy(this `IObservable<T>` source, `Component` target) |  | 
 | `IObservable<T>` | TakeUntilDestroy(this `IObservable<T>` source, `GameObject` target) |  | 
@@ -1692,6 +1895,10 @@ Static Methods
 | `IObservable<Unit>` | ToObservable(this `IEnumerator` coroutine, `Boolean` publishEveryYield = False) |  | 
 | `IObservable<T>` | ToObservable(this `IEnumerable<T>` source) |  | 
 | `IObservable<T>` | ToObservable(this `IEnumerable<T>` source, `IScheduler` scheduler) |  | 
+| `ObservableYieldInstruction<Unit>` | ToYieldInstruction(this `IEnumerator` coroutine) |  | 
+| `ObservableYieldInstruction<Unit>` | ToYieldInstruction(this `IEnumerator` coroutine, `Boolean` throwOnError) |  | 
+| `ObservableYieldInstruction<Unit>` | ToYieldInstruction(this `IEnumerator` coroutine, `CancellationToken` cancellationToken) |  | 
+| `ObservableYieldInstruction<Unit>` | ToYieldInstruction(this `IEnumerator` coroutine, `Boolean` throwOnError, `CancellationToken` cancellationToken) |  | 
 | `ObservableYieldInstruction<T>` | ToYieldInstruction(this `IObservable<T>` source) |  | 
 | `ObservableYieldInstruction<T>` | ToYieldInstruction(this `IObservable<T>` source, `CancellationToken` cancel) |  | 
 | `ObservableYieldInstruction<T>` | ToYieldInstruction(this `IObservable<T>` source, `Boolean` throwOnError) |  | 
@@ -1789,7 +1996,7 @@ Static Methods
 
 ```csharp
 public class UniRx.ObservableYieldInstruction<T>
-    : IEnumerator<T>, IDisposable, IEnumerator
+    : IEnumerator<T>, IDisposable, IEnumerator, ICustomYieldInstructionErrorHandler
 
 ```
 
@@ -1801,6 +2008,7 @@ Properties
 | `Boolean` | HasError |  | 
 | `Boolean` | HasResult |  | 
 | `Boolean` | IsCanceled |  | 
+| `Boolean` | IsDone | HasResult || IsCanceled || HasError | 
 | `T` | Result |  | 
 
 
@@ -1823,6 +2031,7 @@ Static Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `IObservable<TProperty>` | ObserveEveryValueChanged(this `TSource` source, `Func<TSource, TProperty>` propertySelector, `FrameCountType` frameCountType = Update) |  | 
+| `IObservable<TProperty>` | ObserveEveryValueChanged(this `TSource` source, `Func<TSource, TProperty>` propertySelector, `FrameCountType` frameCountType, `IEqualityComparer<TProperty>` comparer) |  | 
 
 
 ## `Observer`
@@ -2022,6 +2231,7 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `void` | ClearItems() |  | 
+| `void` | Dispose(`Boolean` disposing) |  | 
 | `void` | Dispose() |  | 
 | `void` | InsertItem(`Int32` index, `T` item) |  | 
 | `void` | Move(`Int32` oldIndex, `Int32` newIndex) |  | 
@@ -2104,7 +2314,9 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `IDisposable` | BindTo(this `ReactiveCommand<Unit>` command, `Button` button) |  | 
+| `IDisposable` | BindTo(this `ReactiveCommand<Unit>` command, `Button` button) | Bind RaectiveCommand to button's interactable and onClick. | 
+| `IDisposable` | BindToButtonOnClick(this `IObservable<Boolean>` canExecuteSource, `Button` button, `Action<Unit>` onClick, `Boolean` initialValue = True) | Bind canExecuteSource to button's interactable and onClick and register onClick action to command. | 
+| `IDisposable` | BindToOnClick(this `ReactiveCommand<Unit>` command, `Button` button, `Action<Unit>` onClick) | Bind RaectiveCommand to button's interactable and onClick and register onClick action to command. | 
 | `ReactiveCommand` | ToReactiveCommand(this `IObservable<Boolean>` canExecuteSource, `Boolean` initialValue = True) | Create non parameter commands. CanExecute is changed from canExecute sequence. | 
 | `ReactiveCommand<T>` | ToReactiveCommand(this `IObservable<Boolean>` canExecuteSource, `Boolean` initialValue = True) | Create non parameter commands. CanExecute is changed from canExecute sequence. | 
 
@@ -2134,6 +2346,7 @@ Methods
 | `void` | Add(`TKey` key, `TValue` value) |  | 
 | `void` | Clear() |  | 
 | `Boolean` | ContainsKey(`TKey` key) |  | 
+| `void` | Dispose(`Boolean` disposing) |  | 
 | `void` | Dispose() |  | 
 | `Enumerator<TKey, TValue>` | GetEnumerator() |  | 
 | `void` | GetObjectData(`SerializationInfo` info, `StreamingContext` context) |  | 

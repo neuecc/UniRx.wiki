@@ -123,10 +123,19 @@ public class UniRx.Triggers.ObservableDestroyTrigger
 
 ```
 
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | IsActivated |  | 
+
+
 Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
+| `void` | AddDisposableOnDestroy(`IDisposable` disposable) |  | 
+| `void` | ForceRaiseOnDestroy() | Invoke OnDestroy, this method is used on internal. | 
 | `IObservable<Unit>` | OnDestroyAsObservable() | This function is called when the MonoBehaviour will be destroyed. | 
 
 
@@ -310,6 +319,23 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `IObservable<AxisEventData>` | OnMoveAsObservable() |  | 
+| `void` | RaiseOnCompletedOnDestroy() |  | 
+
+
+## `ObservableParticleTrigger`
+
+```csharp
+public class UniRx.Triggers.ObservableParticleTrigger
+    : ObservableTriggerBase
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IObservable<GameObject>` | OnParticleCollisionAsObservable() | OnParticleCollision is called when a particle hits a collider. | 
+| `IObservable<Unit>` | OnParticleTriggerAsObservable() | OnParticleTrigger is called when any particles in a particle system meet the conditions in the trigger module. | 
 | `void` | RaiseOnCompletedOnDestroy() |  | 
 
 
@@ -567,8 +593,8 @@ Static Methods
 | `IObservable<Unit>` | OnBeforeTransformParentChangedAsObservable(this `GameObject` gameObject) | Callback sent to the graphic before a Transform parent change occurs. | 
 | `IObservable<PointerEventData>` | OnBeginDragAsObservable(this `UIBehaviour` component) |  | 
 | `IObservable<BaseEventData>` | OnCancelAsObservable(this `UIBehaviour` component) |  | 
-| `IObservable<Unit>` | OnCanvasGroupChangedAsObservable(this `Component` component) | Callback that is sent if the canvas group is changed. | 
 | `IObservable<Unit>` | OnCanvasGroupChangedAsObservable(this `GameObject` gameObject) | Callback that is sent if the canvas group is changed. | 
+| `IObservable<Unit>` | OnCanvasGroupChangedAsObservable(this `Component` component) | Callback that is sent if the canvas group is changed. | 
 | `IObservable<Collision2D>` | OnCollisionEnter2DAsObservable(this `Component` component) | Sent when an incoming collider makes contact with this object's collider (2D physics only). | 
 | `IObservable<Collision2D>` | OnCollisionEnter2DAsObservable(this `GameObject` gameObject) | Sent when an incoming collider makes contact with this object's collider (2D physics only). | 
 | `IObservable<Collision>` | OnCollisionEnterAsObservable(this `Component` component) | OnCollisionEnter is called when this collider/rigidbody has begun touching another rigidbody/collider. | 
@@ -607,6 +633,10 @@ Static Methods
 | `IObservable<Unit>` | OnMouseUpAsObservable(this `Component` component) | OnMouseUp is called when the user has released the mouse button. | 
 | `IObservable<Unit>` | OnMouseUpAsObservable(this `GameObject` gameObject) | OnMouseUp is called when the user has released the mouse button. | 
 | `IObservable<AxisEventData>` | OnMoveAsObservable(this `UIBehaviour` component) |  | 
+| `IObservable<GameObject>` | OnParticleCollisionAsObservable(this `GameObject` gameObject) | OnParticleCollision is called when a particle hits a collider. | 
+| `IObservable<GameObject>` | OnParticleCollisionAsObservable(this `Component` component) | OnParticleCollision is called when a particle hits a collider. | 
+| `IObservable<Unit>` | OnParticleTriggerAsObservable(this `GameObject` gameObject) | OnParticleTrigger is called when any particles in a particle system meet the conditions in the trigger module. | 
+| `IObservable<Unit>` | OnParticleTriggerAsObservable(this `Component` component) | OnParticleTrigger is called when any particles in a particle system meet the conditions in the trigger module. | 
 | `IObservable<PointerEventData>` | OnPointerClickAsObservable(this `UIBehaviour` component) |  | 
 | `IObservable<PointerEventData>` | OnPointerDownAsObservable(this `UIBehaviour` component) |  | 
 | `IObservable<PointerEventData>` | OnPointerEnterAsObservable(this `UIBehaviour` component) |  | 
@@ -619,8 +649,8 @@ Static Methods
 | `IObservable<PointerEventData>` | OnScrollAsObservable(this `UIBehaviour` component) |  | 
 | `IObservable<BaseEventData>` | OnSelectAsObservable(this `UIBehaviour` component) |  | 
 | `IObservable<BaseEventData>` | OnSubmitAsObservable(this `UIBehaviour` component) |  | 
-| `IObservable<Unit>` | OnTransformChildrenChangedAsObservable(this `Component` component) | This function is called when the list of children of the transform of the GameObject has changed. | 
 | `IObservable<Unit>` | OnTransformChildrenChangedAsObservable(this `GameObject` gameObject) | This function is called when the list of children of the transform of the GameObject has changed. | 
+| `IObservable<Unit>` | OnTransformChildrenChangedAsObservable(this `Component` component) | This function is called when the list of children of the transform of the GameObject has changed. | 
 | `IObservable<Unit>` | OnTransformParentChangedAsObservable(this `Component` component) | This function is called when the parent property of the transform of the GameObject has changed. | 
 | `IObservable<Unit>` | OnTransformParentChangedAsObservable(this `GameObject` gameObject) | This function is called when the parent property of the transform of the GameObject has changed. | 
 | `IObservable<Collider2D>` | OnTriggerEnter2DAsObservable(this `Component` component) | Sent when another object enters a trigger collider attached to this object (2D physics only). | 

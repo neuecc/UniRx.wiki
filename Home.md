@@ -62,6 +62,7 @@
 - [`IObserver<T>`](UniRx#iobservert)
 - [`IObserver<TValue, TResult>`](UniRx#iobservertvalue-tresult)
 - [`IOptimizedObservable<T>`](UniRx#ioptimizedobservablet)
+- [`IPresenter`](UniRx#ipresenter)
 - [`IProgress<T>`](UniRx#iprogresst)
 - [`IReactiveCollection<T>`](UniRx#ireactivecollectiont)
 - [`IReactiveCommand<T>`](UniRx#ireactivecommandt)
@@ -99,6 +100,8 @@
 - [`ObserverExtensions`](UniRx#observerextensions)
 - [`OptimizedObservableExtensions`](UniRx#optimizedobservableextensions)
 - [`Pair<T>`](UniRx#pairt)
+- [`PresenterBase`](UniRx#presenterbase)
+- [`PresenterBase<T>`](UniRx#presenterbaset)
 - [`Progress<T>`](UniRx#progresst)
 - [`QuaternionReactiveProperty`](UniRx#quaternionreactiveproperty)
 - [`RangeReactivePropertyAttribute`](UniRx#rangereactivepropertyattribute)
@@ -166,12 +169,6 @@
 - [`MicroCoroutine`](UniRx.InternalUtil#microcoroutine)
 - [`ThreadSafeQueueWorker`](UniRx.InternalUtil#threadsafequeueworker)
 - [`ThrowObserver<T>`](UniRx.InternalUtil#throwobservert)
-
-## [UniRx.Obsolete](UniRx.Obsolete)
-
-- [`IPresenter`](UniRx.Obsolete#ipresenter)
-- [`PresenterBase`](UniRx.Obsolete#presenterbase)
-- [`PresenterBase<T>`](UniRx.Obsolete#presenterbaset)
 
 ## [UniRx.Operators](UniRx.Operators)
 

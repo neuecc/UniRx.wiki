@@ -128,6 +128,7 @@ Properties
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Boolean` | IsActivated |  | 
+| `Boolean` | IsCalledOnDestroy | Check called OnDestroy.  This property does not guarantees GameObject was destroyed,  when gameObject is deactive, does not raise OnDestroy. | 
 
 
 Methods
@@ -265,6 +266,23 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `IObservable<PointerEventData>` | OnInitializePotentialDragAsObservable() |  | 
+| `void` | RaiseOnCompletedOnDestroy() |  | 
+
+
+## `ObservableJointTrigger`
+
+```csharp
+public class UniRx.Triggers.ObservableJointTrigger
+    : ObservableTriggerBase
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IObservable<Joint2D>` | OnJointBreak2DAsObservable() |  | 
+| `IObservable<Single>` | OnJointBreakAsObservable() |  | 
 | `void` | RaiseOnCompletedOnDestroy() |  | 
 
 

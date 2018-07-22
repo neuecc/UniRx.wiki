@@ -88,8 +88,8 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `IObservable<T>` | Debug(this `IObservable<T>` source, `String` label = null) |  | 
-| `IObservable<T>` | Debug(this `IObservable<T>` source, `Logger` logger) |  | 
+| `IObservable<T>` | Debug(this `IObservable<T>` source, `String` label = null) | Debug helper of observbale stream. Works for only DEBUG symbol. | 
+| `IObservable<T>` | Debug(this `IObservable<T>` source, `Logger` logger) | Debug helper of observbale stream. Works for only DEBUG symbol. | 
 
 
 ## `ObservableLogger`

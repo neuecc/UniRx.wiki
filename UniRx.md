@@ -3,23 +3,9 @@
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.AnimationCurveReactiveProperty
-    : ReactiveProperty<AnimationCurve>, IReactiveProperty<AnimationCurve>, IReadOnlyReactiveProperty<AnimationCurve>, IObservable<AnimationCurve>, IDisposable, IOptimizedObservable<AnimationCurve>
+    : ReactiveProperty<AnimationCurve>, IReactiveProperty<AnimationCurve>, IReadOnlyReactiveProperty<AnimationCurve>, IObservable<AnimationCurve>, IDisposable, IOptimizedObservable<AnimationCurve>, IObserverLinkedList<AnimationCurve>
 
 ```
-
-## `AotSafeExtensions`
-
-```csharp
-public static class UniRx.AotSafeExtensions
-
-```
-
-Static Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `IEnumerable<T>` | AsSafeEnumerable(this `IEnumerable<T>` source) |  | 
-
 
 ## `AsyncMessageBroker`
 
@@ -100,6 +86,7 @@ Methods
 | --- | --- | --- | 
 | `IDisposable` | Execute(`T` parameter) | Push parameter to subscribers when CanExecute. | 
 | `IDisposable` | Subscribe(`Func<T, IObservable<Unit>>` asyncAction) | Subscribe execute. | 
+| `UniTask<T>` | WaitUntilExecuteAsync() |  | 
 
 
 ## `AsyncReactiveCommandExtensions`
@@ -113,10 +100,11 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `IDisposable` | BindTo(this `AsyncReactiveCommand<Unit>` command, `Button` button) | Bind AsyncRaectiveCommand to button's interactable and onClick. | 
-| `IDisposable` | BindToOnClick(this `AsyncReactiveCommand<Unit>` command, `Button` button, `Func<Unit, IObservable<Unit>>` asyncOnClick) | Bind AsyncRaectiveCommand to button's interactable and onClick and register async action to command. | 
+| `IDisposable` | BindTo(this `IAsyncReactiveCommand<Unit>` command, `Button` button) | Bind AsyncRaectiveCommand to button's interactable and onClick. | 
+| `IDisposable` | BindToOnClick(this `IAsyncReactiveCommand<Unit>` command, `Button` button, `Func<Unit, IObservable<Unit>>` asyncOnClick) | Bind AsyncRaectiveCommand to button's interactable and onClick and register async action to command. | 
 | `IDisposable` | BindToOnClick(this `Button` button, `Func<Unit, IObservable<Unit>>` asyncOnClick) | Bind AsyncRaectiveCommand to button's interactable and onClick and register async action to command. | 
 | `IDisposable` | BindToOnClick(this `Button` button, `IReactiveProperty<Boolean>` sharedCanExecuteSource, `Func<Unit, IObservable<Unit>>` asyncOnClick) | Bind AsyncRaectiveCommand to button's interactable and onClick and register async action to command. | 
+| `Awaiter<T>` | GetAwaiter(this `IAsyncReactiveCommand<T>` command) |  | 
 | `AsyncReactiveCommand` | ToAsyncReactiveCommand(this `IReactiveProperty<Boolean>` sharedCanExecuteSource) |  | 
 | `AsyncReactiveCommand<T>` | ToAsyncReactiveCommand(this `IReactiveProperty<Boolean>` sharedCanExecuteSource) |  | 
 
@@ -125,7 +113,7 @@ Static Methods
 
 ```csharp
 public class UniRx.AsyncSubject<T>
-    : ISubject<T>, ISubject<T, T>, IObserver<T>, IObservable<T>, IOptimizedObservable<T>, IDisposable
+    : ISubject<T>, ISubject<T, T>, IObserver<T>, IObservable<T>, IOptimizedObservable<T>, IDisposable, INotifyCompletion
 
 ```
 
@@ -143,8 +131,11 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `void` | Dispose() |  | 
+| `AsyncSubject<T>` | GetAwaiter() | Gets an awaitable object for the current AsyncSubject. | 
+| `T` | GetResult() | Gets the last element of the subject, potentially blocking until the subject completes successfully or exceptionally. | 
 | `Boolean` | IsRequiredSubscribeOnCurrentThread() |  | 
-| `void` | OnCompleted() |  | 
+| `void` | OnCompleted() | Specifies a callback action that will be invoked when the subject completes. | 
+| `void` | OnCompleted(`Action` continuation) | Specifies a callback action that will be invoked when the subject completes. | 
 | `void` | OnError(`Exception` error) |  | 
 | `void` | OnNext(`T` value) |  | 
 | `IDisposable` | Subscribe(`IObserver<T>` observer) |  | 
@@ -231,7 +222,7 @@ Methods
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.BoolReactiveProperty
-    : ReactiveProperty<Boolean>, IReactiveProperty<Boolean>, IReadOnlyReactiveProperty<Boolean>, IObservable<Boolean>, IDisposable, IOptimizedObservable<Boolean>
+    : ReactiveProperty<Boolean>, IReactiveProperty<Boolean>, IReadOnlyReactiveProperty<Boolean>, IObservable<Boolean>, IDisposable, IOptimizedObservable<Boolean>, IObserverLinkedList<Boolean>
 
 ```
 
@@ -240,7 +231,7 @@ public class UniRx.BoolReactiveProperty
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.BoundsReactiveProperty
-    : ReactiveProperty<Bounds>, IReactiveProperty<Bounds>, IReadOnlyReactiveProperty<Bounds>, IObservable<Bounds>, IDisposable, IOptimizedObservable<Bounds>
+    : ReactiveProperty<Bounds>, IReactiveProperty<Bounds>, IReadOnlyReactiveProperty<Bounds>, IObservable<Bounds>, IDisposable, IOptimizedObservable<Bounds>, IObserverLinkedList<Bounds>
 
 ```
 
@@ -256,14 +247,16 @@ Properties
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.ByteReactiveProperty
-    : ReactiveProperty<Byte>, IReactiveProperty<Byte>, IReadOnlyReactiveProperty<Byte>, IObservable<Byte>, IDisposable, IOptimizedObservable<Byte>
+    : ReactiveProperty<Byte>, IReactiveProperty<Byte>, IReadOnlyReactiveProperty<Byte>, IObservable<Byte>, IDisposable, IOptimizedObservable<Byte>, IObserverLinkedList<Byte>
 
 ```
 
-## `CancellationToken`
+## `CancellationDisposable`
 
+Represents a disposable resource that has an associated <seealso cref="T:System.Threading.CancellationToken" /> that will be set to the cancellation requested state upon disposal.
 ```csharp
-public struct UniRx.CancellationToken
+public class UniRx.CancellationDisposable
+    : ICancelable, IDisposable
 
 ```
 
@@ -271,21 +264,15 @@ Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Boolean` | IsCancellationRequested |  | 
+| `Boolean` | IsDisposed | Gets a value that indicates whether the object is disposed. | 
+| `CancellationToken` | Token | Gets the `System.Threading.CancellationToken` used by this CancellationDisposable. | 
 
 
 Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `void` | ThrowIfCancellationRequested() |  | 
-
-
-Static Fields
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `CancellationToken` | Empty |  | 
+| `void` | Dispose() | Cancels the underlying <seealso cref="T:System.Threading.CancellationTokenSource" />. | 
 
 
 ## `CollectionAddEvent<T>`
@@ -395,7 +382,7 @@ Methods
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.ColorReactiveProperty
-    : ReactiveProperty<Color>, IReactiveProperty<Color>, IReadOnlyReactiveProperty<Color>, IObservable<Color>, IDisposable, IOptimizedObservable<Color>
+    : ReactiveProperty<Color>, IReactiveProperty<Color>, IReadOnlyReactiveProperty<Color>, IObservable<Color>, IDisposable, IOptimizedObservable<Color>, IObserverLinkedList<Color>
 
 ```
 
@@ -434,6 +421,80 @@ Methods
 | `void` | Dispose() | Disposes all disposables in the group and removes them from the group. | 
 | `IEnumerator<IDisposable>` | GetEnumerator() | Returns an enumerator that iterates through the CompositeDisposable. | 
 | `Boolean` | Remove(`IDisposable` item) | Removes and disposes the first occurrence of a disposable from the CompositeDisposable. | 
+
+
+## `CoroutineAsyncBridge`
+
+```csharp
+public class UniRx.CoroutineAsyncBridge
+    : INotifyCompletion
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | IsCompleted |  | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | GetResult() |  | 
+| `void` | OnCompleted(`Action` continuation) |  | 
+
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `CoroutineAsyncBridge` | Start(`T` awaitTarget) |  | 
+
+
+## `CoroutineAsyncBridge<T>`
+
+```csharp
+public class UniRx.CoroutineAsyncBridge<T>
+    : INotifyCompletion
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | IsCompleted |  | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `T` | GetResult() |  | 
+| `void` | OnCompleted(`Action` continuation) |  | 
+
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `CoroutineAsyncBridge<T>` | Start(`T` awaitTarget) |  | 
+
+
+## `CoroutineAsyncExtensions`
+
+```csharp
+public static class UniRx.CoroutineAsyncExtensions
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `CoroutineAsyncBridge` | GetAwaiter(this `Coroutine` coroutine) |  | 
 
 
 ## `CountChangedStatus`
@@ -623,11 +684,11 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `T` | AddTo(this `T` disposable, `ICollection<IDisposable>` container) |  | 
-| `T` | AddTo(this `T` disposable, `GameObject` gameObject) |  | 
-| `T` | AddTo(this `T` disposable, `Component` gameObjectComponent) |  | 
-| `T` | AddTo(this `T` disposable, `ICollection<IDisposable>` container, `GameObject` gameObject) |  | 
-| `T` | AddTo(this `T` disposable, `ICollection<IDisposable>` container, `Component` gameObjectComponent) |  | 
+| `T` | AddTo(this `T` disposable, `ICollection<IDisposable>` container) | Add disposable(self) to CompositeDisposable(or other ICollection). Return value is self disposable. | 
+| `T` | AddTo(this `T` disposable, `GameObject` gameObject) | Add disposable(self) to CompositeDisposable(or other ICollection). Return value is self disposable. | 
+| `T` | AddTo(this `T` disposable, `Component` gameObjectComponent) | Add disposable(self) to CompositeDisposable(or other ICollection). Return value is self disposable. | 
+| `T` | AddTo(this `T` disposable, `ICollection<IDisposable>` container, `GameObject` gameObject) | Add disposable(self) to CompositeDisposable(or other ICollection). Return value is self disposable. | 
+| `T` | AddTo(this `T` disposable, `ICollection<IDisposable>` container, `Component` gameObjectComponent) | Add disposable(self) to CompositeDisposable(or other ICollection). Return value is self disposable. | 
 
 
 ## `DoubleReactiveProperty`
@@ -635,7 +696,7 @@ Static Methods
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.DoubleReactiveProperty
-    : ReactiveProperty<Double>, IReactiveProperty<Double>, IReadOnlyReactiveProperty<Double>, IObservable<Double>, IDisposable, IOptimizedObservable<Double>
+    : ReactiveProperty<Double>, IReactiveProperty<Double>, IReadOnlyReactiveProperty<Double>, IObservable<Double>, IDisposable, IOptimizedObservable<Double>, IObserverLinkedList<Double>
 
 ```
 
@@ -669,9 +730,9 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Boolean` | Equals(`EventPattern<TSender, TEventArgs>` other) | Determines whether the current EventPattern<TSender, TEventArgs> object represents the same event as a specified EventPattern<TSender, TEventArgs> object. | 
-| `Boolean` | Equals(`Object` obj) | Determines whether the current EventPattern<TSender, TEventArgs> object represents the same event as a specified EventPattern<TSender, TEventArgs> object. | 
-| `Int32` | GetHashCode() | Returns the hash code for the current EventPattern<TSender, TEventArgs> instance. | 
+| `Boolean` | Equals(`EventPattern<TSender, TEventArgs>` other) | Determines whether the current EventPattern&lt;TSender, TEventArgs&gt; object represents the same event as a specified EventPattern&lt;TSender, TEventArgs&gt; object. | 
+| `Boolean` | Equals(`Object` obj) | Determines whether the current EventPattern&lt;TSender, TEventArgs&gt; object represents the same event as a specified EventPattern&lt;TSender, TEventArgs&gt; object. | 
+| `Int32` | GetHashCode() | Returns the hash code for the current EventPattern&lt;TSender, TEventArgs&gt; instance. | 
 
 
 ## `FloatReactiveProperty`
@@ -679,7 +740,7 @@ Methods
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.FloatReactiveProperty
-    : ReactiveProperty<Single>, IReactiveProperty<Single>, IReadOnlyReactiveProperty<Single>, IObservable<Single>, IDisposable, IOptimizedObservable<Single>
+    : ReactiveProperty<Single>, IReactiveProperty<Single>, IReadOnlyReactiveProperty<Single>, IObservable<Single>, IDisposable, IOptimizedObservable<Single>, IObserverLinkedList<Single>
 
 ```
 
@@ -735,10 +796,10 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Boolean` | Equals(`FrameInterval<T>` other) | Determines whether the current FrameInterval<T> value has the same Value and Interval as a specified FrameInterval<T> value. | 
-| `Boolean` | Equals(`Object` obj) | Determines whether the current FrameInterval<T> value has the same Value and Interval as a specified FrameInterval<T> value. | 
-| `Int32` | GetHashCode() | Returns the hash code for the current FrameInterval<T> value. | 
-| `String` | ToString() | Returns a string representation of the current FrameInterval<T> value. | 
+| `Boolean` | Equals(`FrameInterval<T>` other) | Determines whether the current FrameInterval&lt;T&gt; value has the same Value and Interval as a specified FrameInterval&lt;T&gt; value. | 
+| `Boolean` | Equals(`Object` obj) | Determines whether the current FrameInterval&lt;T&gt; value has the same Value and Interval as a specified FrameInterval&lt;T&gt; value. | 
+| `Int32` | GetHashCode() | Returns the hash code for the current FrameInterval&lt;T&gt; value. | 
+| `String` | ToString() | Returns a string representation of the current FrameInterval&lt;T&gt; value. | 
 
 
 ## `IAsyncMessageBroker`
@@ -760,7 +821,7 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `IObservable<Unit>` | PublishAsync(`T` message) |  | 
+| `IObservable<Unit>` | PublishAsync(`T` message) | Send Message to all receiver and await complete. | 
 
 
 ## `IAsyncMessageReceiver`
@@ -774,7 +835,7 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `IDisposable` | Subscribe(`Func<T, IObservable<Unit>>` asyncMessageReceiver) |  | 
+| `IDisposable` | Subscribe(`Func<T, IObservable<Unit>>` asyncMessageReceiver) | Subscribe typed message. | 
 
 
 ## `IAsyncReactiveCommand<T>`
@@ -797,6 +858,7 @@ Methods
 | --- | --- | --- | 
 | `IDisposable` | Execute(`T` parameter) |  | 
 | `IDisposable` | Subscribe(`Func<T, IObservable<Unit>>` asyncAction) |  | 
+| `UniTask<T>` | WaitUntilExecuteAsync() |  | 
 
 
 ## `ICancelable`
@@ -879,7 +941,7 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `void` | Publish(`T` message) |  | 
+| `void` | Publish(`T` message) | Send Message to all receiver. | 
 
 
 ## `IMessageReceiver`
@@ -893,7 +955,7 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `IObservable<T>` | Receive() |  | 
+| `IObservable<T>` | Receive() | Subscribe typed message. | 
 
 
 ## `InspectorDisplayAttribute`
@@ -934,39 +996,9 @@ Methods
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.IntReactiveProperty
-    : ReactiveProperty<Int32>, IReactiveProperty<Int32>, IReadOnlyReactiveProperty<Int32>, IObservable<Int32>, IDisposable, IOptimizedObservable<Int32>
+    : ReactiveProperty<Int32>, IReactiveProperty<Int32>, IReadOnlyReactiveProperty<Int32>, IObservable<Int32>, IDisposable, IOptimizedObservable<Int32>, IObserverLinkedList<Int32>
 
 ```
-
-## `IObservable<T>`
-
-```csharp
-public interface UniRx.IObservable<T>
-
-```
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `IDisposable` | Subscribe(`IObserver<T>` observer) |  | 
-
-
-## `IObserver<T>`
-
-```csharp
-public interface UniRx.IObserver<T>
-
-```
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `void` | OnCompleted() |  | 
-| `void` | OnError(`Exception` error) |  | 
-| `void` | OnNext(`T` value) |  | 
-
 
 ## `IObserver<TValue, TResult>`
 
@@ -998,47 +1030,6 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Boolean` | IsRequiredSubscribeOnCurrentThread() |  | 
-
-
-## `IPresenter`
-
-[Obsolete]Infrastructure interface for PresenterBase`T
-```csharp
-public interface UniRx.IPresenter
-
-```
-
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `GameObject` | gameObject |  | 
-| `IPresenter` | Parent |  | 
-
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `void` | Awake() |  | 
-| `void` | ForceInitialize(`Object` argument) |  | 
-| `void` | InitializeCore() |  | 
-| `void` | RegisterParent(`IPresenter` parent) |  | 
-| `void` | StartCapturePhase() |  | 
-
-
-## `IProgress<T>`
-
-```csharp
-public interface UniRx.IProgress<T>
-
-```
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `void` | Report(`T` value) |  | 
 
 
 ## `IReactiveCollection<T>`
@@ -1084,6 +1075,7 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Boolean` | Execute(`T` parameter) |  | 
+| `UniTask<T>` | WaitUntilExecuteAsync() |  | 
 
 
 ## `IReactiveDictionary<TKey, TValue>`
@@ -1159,7 +1151,7 @@ Methods
 | --- | --- | --- | 
 | `Boolean` | ContainsKey(`TKey` key) |  | 
 | `IObservable<DictionaryAddEvent<TKey, TValue>>` | ObserveAdd() |  | 
-| `IObservable<Int32>` | ObserveCountChanged() |  | 
+| `IObservable<Int32>` | ObserveCountChanged(`Boolean` notifyCurrentCount = False) |  | 
 | `IObservable<DictionaryRemoveEvent<TKey, TValue>>` | ObserveRemove() |  | 
 | `IObservable<DictionaryReplaceEvent<TKey, TValue>>` | ObserveReplace() |  | 
 | `IObservable<Unit>` | ObserveReset() |  | 
@@ -1180,6 +1172,13 @@ Properties
 | --- | --- | --- | 
 | `Boolean` | HasValue |  | 
 | `T` | Value |  | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `UniTask<T>` | WaitUntilValueChangedAsync() |  | 
 
 
 ## `IScheduler`
@@ -1246,35 +1245,6 @@ Methods
 | `void` | ScheduleQueueing(`ICancelable` cancel, `T` state, `Action<T>` action) |  | 
 
 
-## `IStructuralComparable`
-
-```csharp
-public interface UniRx.IStructuralComparable
-
-```
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Int32` | CompareTo(`Object` other, `IComparer` comparer) |  | 
-
-
-## `IStructuralEquatable`
-
-```csharp
-public interface UniRx.IStructuralEquatable
-
-```
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Boolean` | Equals(`Object` other, `IEqualityComparer` comparer) |  | 
-| `Int32` | GetHashCode(`IEqualityComparer` comparer) |  | 
-
-
 ## `ISubject<T>`
 
 ```csharp
@@ -1291,95 +1261,12 @@ public interface UniRx.ISubject<TSource, TResult>
 
 ```
 
-## `LazyTask`
-
-```csharp
-public abstract class UniRx.LazyTask
-
-```
-
-Fields
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `BooleanDisposable` | cancellation |  | 
-
-
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `TaskStatus` | Status |  | 
-
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `void` | Cancel() |  | 
-| `Coroutine` | Start() |  | 
-
-
-Static Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `LazyTask<T>` | FromResult(`T` value) |  | 
-| `Coroutine` | WhenAll(`LazyTask[]` tasks) |  | 
-| `Coroutine` | WhenAll(`IEnumerable<LazyTask>` tasks) |  | 
-
-
-## `LazyTask<T>`
-
-```csharp
-public class UniRx.LazyTask<T>
-    : LazyTask
-
-```
-
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Exception` | Exception | If faulted stock error. If completed or canceld, returns null. | 
-| `T` | Result |  | 
-
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Coroutine` | Start() |  | 
-| `String` | ToString() |  | 
-
-
-Static Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `LazyTask<T>` | FromResult(`T` value) |  | 
-
-
-## `LazyTaskExtensions`
-
-```csharp
-public static class UniRx.LazyTaskExtensions
-
-```
-
-Static Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `LazyTask<T>` | ToLazyTask(this `IObservable<T>` source) |  | 
-
-
 ## `LongReactiveProperty`
 
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.LongReactiveProperty
-    : ReactiveProperty<Int64>, IReactiveProperty<Int64>, IReadOnlyReactiveProperty<Int64>, IObservable<Int64>, IDisposable, IOptimizedObservable<Int64>
+    : ReactiveProperty<Int64>, IReactiveProperty<Int64>, IReadOnlyReactiveProperty<Int64>, IObservable<Int64>, IDisposable, IOptimizedObservable<Int64>, IObserverLinkedList<Int64>
 
 ```
 
@@ -1404,6 +1291,7 @@ Static Properties
 | --- | --- | --- | 
 | `String` | InstanceName |  | 
 | `Boolean` | IsInitialized |  | 
+| `Boolean` | IsInMainThread |  | 
 
 
 Static Methods
@@ -1446,7 +1334,6 @@ Enum
 | `2` | EndOfFrame |  | 
 | `3` | GameObjectUpdate |  | 
 | `4` | LateUpdate |  | 
-| `5` | AfterUpdate | [Obsolete]Same as Update | 
 
 
 ## `MessageBroker`
@@ -1525,9 +1412,9 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Notification<T>` | CreateOnCompleted() |  | 
-| `Notification<T>` | CreateOnError(`Exception` error) |  | 
-| `Notification<T>` | CreateOnNext(`T` value) |  | 
+| `Notification<T>` | CreateOnCompleted() | Creates an object that represents an OnCompleted notification to an observer. | 
+| `Notification<T>` | CreateOnError(`Exception` error) | Creates an object that represents an OnError notification to an observer. | 
+| `Notification<T>` | CreateOnNext(`T` value) | Creates an object that represents an OnNext notification to an observer. | 
 
 
 ## `Notification<T>`
@@ -1557,8 +1444,8 @@ Methods
 | `TResult` | Accept(`IObserver<T, TResult>` observer) | Invokes the observer's method corresponding to the notification. | 
 | `void` | Accept(`Action<T>` onNext, `Action<Exception>` onError, `Action` onCompleted) | Invokes the observer's method corresponding to the notification. | 
 | `TResult` | Accept(`Func<T, TResult>` onNext, `Func<Exception, TResult>` onError, `Func<TResult>` onCompleted) | Invokes the observer's method corresponding to the notification. | 
-| `Boolean` | Equals(`Notification<T>` other) | Determines whether the current Notification<T> object has the same observer message payload as a specified Notification<T> value. | 
-| `Boolean` | Equals(`Object` obj) | Determines whether the current Notification<T> object has the same observer message payload as a specified Notification<T> value. | 
+| `Boolean` | Equals(`Notification<T>` other) | Determines whether the current Notification&lt;T&gt; object has the same observer message payload as a specified Notification&lt;T&gt; value. | 
+| `Boolean` | Equals(`Object` obj) | Determines whether the current Notification&lt;T&gt; object has the same observer message payload as a specified Notification&lt;T&gt; value. | 
 | `IObservable<T>` | ToObservable() | Returns an observable sequence with a single notification, using the immediate scheduler. | 
 | `IObservable<T>` | ToObservable(`IScheduler` scheduler) | Returns an observable sequence with a single notification, using the immediate scheduler. | 
 
@@ -1599,12 +1486,12 @@ Static Methods
 | `IObservable<T>` | Amb(`IEnumerable<IObservable<T>>` sources) |  | 
 | `IObservable<T>` | Amb(this `IObservable<T>` source, `IObservable<T>` second) |  | 
 | `IObservable<T>` | AsObservable(this `IObservable<T>` source) |  | 
-| `IObservable<Unit>` | AsSingleUnitObservable(this `IObservable<T>` source) |  | 
-| `IObservable<Unit>` | AsUnitObservable(this `IObservable<T>` source) |  | 
-| `IObservable<IList<T>>` | BatchFrame(this `IObservable<T>` source) | Wait command in during target frame counts. Default raise same frame of end(frameCount = 0, frameCountType = EndOfFrame). | 
-| `IObservable<IList<T>>` | BatchFrame(this `IObservable<T>` source, `Int32` frameCount, `FrameCountType` frameCountType) | Wait command in during target frame counts. Default raise same frame of end(frameCount = 0, frameCountType = EndOfFrame). | 
-| `IObservable<Unit>` | BatchFrame(this `IObservable<Unit>` source) | Wait command in during target frame counts. Default raise same frame of end(frameCount = 0, frameCountType = EndOfFrame). | 
-| `IObservable<Unit>` | BatchFrame(this `IObservable<Unit>` source, `Int32` frameCount, `FrameCountType` frameCountType) | Wait command in during target frame counts. Default raise same frame of end(frameCount = 0, frameCountType = EndOfFrame). | 
+| `IObservable<Unit>` | AsSingleUnitObservable(this `IObservable<T>` source) | Same as LastOrDefault().AsUnitObservable(). | 
+| `IObservable<Unit>` | AsUnitObservable(this `IObservable<T>` source) | Converting .Select(_ =&gt; Unit.Default) sequence. | 
+| `IObservable<IList<T>>` | BatchFrame(this `IObservable<T>` source) | Buffer elements in during target frame counts. Default raise same frame of end(frameCount = 0, frameCountType = EndOfFrame). | 
+| `IObservable<IList<T>>` | BatchFrame(this `IObservable<T>` source, `Int32` frameCount, `FrameCountType` frameCountType) | Buffer elements in during target frame counts. Default raise same frame of end(frameCount = 0, frameCountType = EndOfFrame). | 
+| `IObservable<Unit>` | BatchFrame(this `IObservable<Unit>` source) | Buffer elements in during target frame counts. Default raise same frame of end(frameCount = 0, frameCountType = EndOfFrame). | 
+| `IObservable<Unit>` | BatchFrame(this `IObservable<Unit>` source, `Int32` frameCount, `FrameCountType` frameCountType) | Buffer elements in during target frame counts. Default raise same frame of end(frameCount = 0, frameCountType = EndOfFrame). | 
 | `IObservable<IList<T>>` | Buffer(this `IObservable<T>` source, `Int32` count) |  | 
 | `IObservable<IList<T>>` | Buffer(this `IObservable<T>` source, `Int32` count, `Int32` skip) |  | 
 | `IObservable<IList<T>>` | Buffer(this `IObservable<T>` source, `TimeSpan` timeSpan) |  | 
@@ -1614,13 +1501,12 @@ Static Methods
 | `IObservable<IList<T>>` | Buffer(this `IObservable<T>` source, `TimeSpan` timeSpan, `TimeSpan` timeShift) |  | 
 | `IObservable<IList<T>>` | Buffer(this `IObservable<T>` source, `TimeSpan` timeSpan, `TimeSpan` timeShift, `IScheduler` scheduler) |  | 
 | `IObservable<IList<TSource>>` | Buffer(this `IObservable<TSource>` source, `IObservable<TWindowBoundary>` windowBoundaries) |  | 
-| `IObservable<TResult>` | Cast(this `IObservable<TSource>` source) |  | 
-| `IObservable<TResult>` | Cast(this `IObservable<TSource>` source, `TResult` witness) |  | 
+| `IObservable<TResult>` | Cast(this `IObservable<TSource>` source) | witness is for type inference. | 
+| `IObservable<TResult>` | Cast(this `IObservable<TSource>` source, `TResult` witness) | witness is for type inference. | 
 | `IObservable<T>` | Catch(this `IObservable<T>` source, `Func<TException, IObservable<T>>` errorHandler) |  | 
 | `IObservable<TSource>` | Catch(this `IEnumerable<IObservable<TSource>>` sources) |  | 
-| `IObservable<TSource>` | CatchIgnore(this `IObservable<TSource>` source) |  | 
-| `IObservable<TSource>` | CatchIgnore(this `IObservable<TSource>` source, `Action<TException>` errorAction) |  | 
-| `IObservable<TR>` | CombineLatest(this `IObservable<T1>` source1, `IObservable<T2>` source2, `IObservable<T3>` source3, `IObservable<T4>` source4, `IObservable<T5>` source5, `IObservable<T6>` source6, `IObservable<T7>` source7, `CombineLatestFunc<T1, T2, T3, T4, T5, T6, T7, TR>` resultSelector) |  | 
+| `IObservable<TSource>` | CatchIgnore(this `IObservable<TSource>` source) | Catch exception and return Observable.Empty. | 
+| `IObservable<TSource>` | CatchIgnore(this `IObservable<TSource>` source, `Action<TException>` errorAction) | Catch exception and return Observable.Empty. | 
 | `IObservable<TResult>` | CombineLatest(this `IObservable<TLeft>` left, `IObservable<TRight>` right, `Func<TLeft, TRight, TResult>` selector) |  | 
 | `IObservable<IList<T>>` | CombineLatest(this `IEnumerable<IObservable<T>>` sources) |  | 
 | `IObservable<IList<TSource>>` | CombineLatest(`IObservable`1[]` sources) |  | 
@@ -1628,18 +1514,19 @@ Static Methods
 | `IObservable<TR>` | CombineLatest(this `IObservable<T1>` source1, `IObservable<T2>` source2, `IObservable<T3>` source3, `IObservable<T4>` source4, `CombineLatestFunc<T1, T2, T3, T4, TR>` resultSelector) |  | 
 | `IObservable<TR>` | CombineLatest(this `IObservable<T1>` source1, `IObservable<T2>` source2, `IObservable<T3>` source3, `IObservable<T4>` source4, `IObservable<T5>` source5, `CombineLatestFunc<T1, T2, T3, T4, T5, TR>` resultSelector) |  | 
 | `IObservable<TR>` | CombineLatest(this `IObservable<T1>` source1, `IObservable<T2>` source2, `IObservable<T3>` source3, `IObservable<T4>` source4, `IObservable<T5>` source5, `IObservable<T6>` source6, `CombineLatestFunc<T1, T2, T3, T4, T5, T6, TR>` resultSelector) |  | 
+| `IObservable<TR>` | CombineLatest(this `IObservable<T1>` source1, `IObservable<T2>` source2, `IObservable<T3>` source3, `IObservable<T4>` source4, `IObservable<T5>` source5, `IObservable<T6>` source6, `IObservable<T7>` source7, `CombineLatestFunc<T1, T2, T3, T4, T5, T6, T7, TR>` resultSelector) |  | 
 | `IObservable<TSource>` | Concat(`IObservable`1[]` sources) |  | 
 | `IObservable<TSource>` | Concat(this `IEnumerable<IObservable<TSource>>` sources) |  | 
 | `IObservable<TSource>` | Concat(this `IObservable<IObservable<TSource>>` sources) |  | 
 | `IObservable<TSource>` | Concat(this `IObservable<TSource>` first, `IObservable`1[]` seconds) |  | 
-| `IObservable<TR>` | ContinueWith(this `IObservable<T>` source, `IObservable<TR>` other) |  | 
-| `IObservable<TR>` | ContinueWith(this `IObservable<T>` source, `Func<T, IObservable<TR>>` selector) |  | 
-| `IObservable<T>` | Create(`Func<IObserver<T>, IDisposable>` subscribe) |  | 
-| `IObservable<T>` | Create(`Func<IObserver<T>, IDisposable>` subscribe, `Boolean` isRequiredSubscribeOnCurrentThread) |  | 
-| `IObservable<T>` | CreateSafe(`Func<IObserver<T>, IDisposable>` subscribe) |  | 
-| `IObservable<T>` | CreateSafe(`Func<IObserver<T>, IDisposable>` subscribe, `Boolean` isRequiredSubscribeOnCurrentThread) |  | 
-| `IObservable<T>` | CreateWithState(`TState` state, `Func<TState, IObserver<T>, IDisposable>` subscribe) |  | 
-| `IObservable<T>` | CreateWithState(`TState` state, `Func<TState, IObserver<T>, IDisposable>` subscribe, `Boolean` isRequiredSubscribeOnCurrentThread) |  | 
+| `IObservable<TR>` | ContinueWith(this `IObservable<T>` source, `IObservable<TR>` other) | Lightweight SelectMany for Single Async Operation. | 
+| `IObservable<TR>` | ContinueWith(this `IObservable<T>` source, `Func<T, IObservable<TR>>` selector) | Lightweight SelectMany for Single Async Operation. | 
+| `IObservable<T>` | Create(`Func<IObserver<T>, IDisposable>` subscribe) | Create anonymous observable. Observer has exception durability. This is recommended for make operator and event like generator. | 
+| `IObservable<T>` | Create(`Func<IObserver<T>, IDisposable>` subscribe, `Boolean` isRequiredSubscribeOnCurrentThread) | Create anonymous observable. Observer has exception durability. This is recommended for make operator and event like generator. | 
+| `IObservable<T>` | CreateSafe(`Func<IObserver<T>, IDisposable>` subscribe) | Create anonymous observable. Safe means auto detach when error raised in onNext pipeline. This is recommended for make generator (ColdObservable). | 
+| `IObservable<T>` | CreateSafe(`Func<IObserver<T>, IDisposable>` subscribe, `Boolean` isRequiredSubscribeOnCurrentThread) | Create anonymous observable. Safe means auto detach when error raised in onNext pipeline. This is recommended for make generator (ColdObservable). | 
+| `IObservable<T>` | CreateWithState(`TState` state, `Func<TState, IObserver<T>, IDisposable>` subscribe) | Create anonymous observable. Observer has exception durability. This is recommended for make operator and event like generator. | 
+| `IObservable<T>` | CreateWithState(`TState` state, `Func<TState, IObserver<T>, IDisposable>` subscribe, `Boolean` isRequiredSubscribeOnCurrentThread) | Create anonymous observable. Observer has exception durability. This is recommended for make operator and event like generator. | 
 | `IObservable<T>` | DefaultIfEmpty(this `IObservable<T>` source) |  | 
 | `IObservable<T>` | DefaultIfEmpty(this `IObservable<T>` source, `T` defaultValue) |  | 
 | `IObservable<T>` | Defer(`Func<IObservable<T>>` observableFactory) |  | 
@@ -1670,10 +1557,10 @@ Static Methods
 | `IObservable<T>` | DoOnError(this `IObservable<T>` source, `Action<Exception>` onError) |  | 
 | `IObservable<T>` | DoOnSubscribe(this `IObservable<T>` source, `Action` onSubscribe) |  | 
 | `IObservable<T>` | DoOnTerminate(this `IObservable<T>` source, `Action` onTerminate) |  | 
-| `IObservable<T>` | Empty() |  | 
-| `IObservable<T>` | Empty(`IScheduler` scheduler) |  | 
-| `IObservable<T>` | Empty(`T` witness) |  | 
-| `IObservable<T>` | Empty(`IScheduler` scheduler, `T` witness) |  | 
+| `IObservable<T>` | Empty() | Empty Observable. Returns only OnCompleted. | 
+| `IObservable<T>` | Empty(`IScheduler` scheduler) | Empty Observable. Returns only OnCompleted. | 
+| `IObservable<T>` | Empty(`T` witness) | Empty Observable. Returns only OnCompleted. | 
+| `IObservable<T>` | Empty(`IScheduler` scheduler, `T` witness) | Empty Observable. Returns only OnCompleted. | 
 | `IObservable<Boolean>` | EveryApplicationFocus() |  | 
 | `IObservable<Boolean>` | EveryApplicationPause() |  | 
 | `IObservable<Int64>` | EveryEndOfFrame() |  | 
@@ -1700,8 +1587,8 @@ Static Methods
 | `IObservable<Unit>` | FromCoroutine(`Func<CancellationToken, IEnumerator>` coroutine, `Boolean` publishEveryYield = False) | From has no callback coroutine to IObservable. If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
 | `IObservable<T>` | FromCoroutine(`Func<IObserver<T>, IEnumerator>` coroutine) | From has no callback coroutine to IObservable. If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
 | `IObservable<T>` | FromCoroutine(`Func<IObserver<T>, CancellationToken, IEnumerator>` coroutine) | From has no callback coroutine to IObservable. If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
-| `IObservable<T>` | FromCoroutineValue(`Func<IEnumerator>` coroutine, `Boolean` nullAsNextUpdate = True) |  | 
-| `IObservable<T>` | FromCoroutineValue(`Func<CancellationToken, IEnumerator>` coroutine, `Boolean` nullAsNextUpdate = True) |  | 
+| `IObservable<T>` | FromCoroutineValue(`Func<IEnumerator>` coroutine, `Boolean` nullAsNextUpdate = True) | Convert coroutine to typed IObservable. If nullAsNextUpdate = true then yield return null when Enumerator.Current and no null publish observer.OnNext. | 
+| `IObservable<T>` | FromCoroutineValue(`Func<CancellationToken, IEnumerator>` coroutine, `Boolean` nullAsNextUpdate = True) | Convert coroutine to typed IObservable. If nullAsNextUpdate = true then yield return null when Enumerator.Current and no null publish observer.OnNext. | 
 | `IObservable<Unit>` | FromEvent(`Func<Action, TDelegate>` conversion, `Action<TDelegate>` addHandler, `Action<TDelegate>` removeHandler) |  | 
 | `IObservable<TEventArgs>` | FromEvent(`Func<Action<TEventArgs>, TDelegate>` conversion, `Action<TDelegate>` addHandler, `Action<TDelegate>` removeHandler) |  | 
 | `IObservable<Unit>` | FromEvent(`Action<Action>` addHandler, `Action<Action>` removeHandler) |  | 
@@ -1711,6 +1598,10 @@ Static Methods
 | `IObservable<Unit>` | FromMicroCoroutine(`Func<CancellationToken, IEnumerator>` coroutine, `Boolean` publishEveryYield = False, `FrameCountType` frameCountType = Update) | MicroCoroutine is lightweight, fast coroutine dispatcher.  IEnumerator supports only yield return null.  If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
 | `IObservable<T>` | FromMicroCoroutine(`Func<IObserver<T>, IEnumerator>` coroutine, `FrameCountType` frameCountType = Update) | MicroCoroutine is lightweight, fast coroutine dispatcher.  IEnumerator supports only yield return null.  If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
 | `IObservable<T>` | FromMicroCoroutine(`Func<IObserver<T>, CancellationToken, IEnumerator>` coroutine, `FrameCountType` frameCountType = Update) | MicroCoroutine is lightweight, fast coroutine dispatcher.  IEnumerator supports only yield return null.  If publishEveryYield = true then publish OnNext every yield return else return once on enumeration completed. | 
+| `AsyncSubject<TSource>` | GetAwaiter(this `IObservable<TSource>` source) | Gets an awaiter that returns the last value of the observable sequence or throws an exception if the sequence is empty.  This operation subscribes to the observable sequence, making it hot. | 
+| `AsyncSubject<TSource>` | GetAwaiter(this `IConnectableObservable<TSource>` source) | Gets an awaiter that returns the last value of the observable sequence or throws an exception if the sequence is empty.  This operation subscribes to the observable sequence, making it hot. | 
+| `AsyncSubject<TSource>` | GetAwaiter(this `IObservable<TSource>` source, `CancellationToken` cancellationToken) | Gets an awaiter that returns the last value of the observable sequence or throws an exception if the sequence is empty.  This operation subscribes to the observable sequence, making it hot. | 
+| `AsyncSubject<TSource>` | GetAwaiter(this `IConnectableObservable<TSource>` source, `CancellationToken` cancellationToken) | Gets an awaiter that returns the last value of the observable sequence or throws an exception if the sequence is empty.  This operation subscribes to the observable sequence, making it hot. | 
 | `IObservable<IGroupedObservable<TKey, TSource>>` | GroupBy(this `IObservable<TSource>` source, `Func<TSource, TKey>` keySelector) |  | 
 | `IObservable<IGroupedObservable<TKey, TSource>>` | GroupBy(this `IObservable<TSource>` source, `Func<TSource, TKey>` keySelector, `IEqualityComparer<TKey>` comparer) |  | 
 | `IObservable<IGroupedObservable<TKey, TElement>>` | GroupBy(this `IObservable<TSource>` source, `Func<TSource, TKey>` keySelector, `Func<TSource, TElement>` elementSelector) |  | 
@@ -1739,23 +1630,23 @@ Static Methods
 | `IObservable<T>` | Merge(this `IObservable<IObservable<T>>` sources) |  | 
 | `IObservable<T>` | Merge(this `IObservable<IObservable<T>>` sources, `Int32` maxConcurrent) |  | 
 | `IConnectableObservable<T>` | Multicast(this `IObservable<T>` source, `ISubject<T>` subject) |  | 
-| `IObservable<T>` | Never() |  | 
-| `IObservable<T>` | Never(`T` witness) |  | 
+| `IObservable<T>` | Never() | Non-Terminating Observable. It's no returns, never finish. | 
+| `IObservable<T>` | Never(`T` witness) | Non-Terminating Observable. It's no returns, never finish. | 
 | `IObservable<Unit>` | NextFrame(`FrameCountType` frameCountType = Update) |  | 
 | `IObservable<T>` | ObserveOn(this `IObservable<T>` source, `IScheduler` scheduler) |  | 
 | `IObservable<T>` | ObserveOnMainThread(this `IObservable<T>` source) |  | 
 | `IObservable<T>` | ObserveOnMainThread(this `IObservable<T>` source, `MainThreadDispatchType` dispatchType) |  | 
-| `IObservable<TResult>` | OfType(this `IObservable<TSource>` source) |  | 
-| `IObservable<TResult>` | OfType(this `IObservable<TSource>` source, `TResult` witness) |  | 
+| `IObservable<TResult>` | OfType(this `IObservable<TSource>` source) | witness is for type inference. | 
+| `IObservable<TResult>` | OfType(this `IObservable<TSource>` source, `TResult` witness) | witness is for type inference. | 
 | `IObservable<Unit>` | OnceApplicationQuit() | publish OnNext(Unit) and OnCompleted() on application quit. | 
-| `IObservable<TSource>` | OnErrorRetry(this `IObservable<TSource>` source) |  | 
-| `IObservable<TSource>` | OnErrorRetry(this `IObservable<TSource>` source, `Action<TException>` onError) |  | 
-| `IObservable<TSource>` | OnErrorRetry(this `IObservable<TSource>` source, `Action<TException>` onError, `TimeSpan` delay) |  | 
-| `IObservable<TSource>` | OnErrorRetry(this `IObservable<TSource>` source, `Action<TException>` onError, `Int32` retryCount) |  | 
-| `IObservable<TSource>` | OnErrorRetry(this `IObservable<TSource>` source, `Action<TException>` onError, `Int32` retryCount, `TimeSpan` delay) |  | 
-| `IObservable<TSource>` | OnErrorRetry(this `IObservable<TSource>` source, `Action<TException>` onError, `Int32` retryCount, `TimeSpan` delay, `IScheduler` delayScheduler) |  | 
-| `IObservable<Pair<T>>` | Pairwise(this `IObservable<T>` source) |  | 
-| `IObservable<TR>` | Pairwise(this `IObservable<T>` source, `Func<T, T, TR>` selector) |  | 
+| `IObservable<TSource>` | OnErrorRetry(this `IObservable<TSource>` source) | <para>Repeats the source observable sequence until it successfully terminates.</para>  <para>This is same as Retry().</para> | 
+| `IObservable<TSource>` | OnErrorRetry(this `IObservable<TSource>` source, `Action<TException>` onError) | <para>Repeats the source observable sequence until it successfully terminates.</para>  <para>This is same as Retry().</para> | 
+| `IObservable<TSource>` | OnErrorRetry(this `IObservable<TSource>` source, `Action<TException>` onError, `TimeSpan` delay) | <para>Repeats the source observable sequence until it successfully terminates.</para>  <para>This is same as Retry().</para> | 
+| `IObservable<TSource>` | OnErrorRetry(this `IObservable<TSource>` source, `Action<TException>` onError, `Int32` retryCount) | <para>Repeats the source observable sequence until it successfully terminates.</para>  <para>This is same as Retry().</para> | 
+| `IObservable<TSource>` | OnErrorRetry(this `IObservable<TSource>` source, `Action<TException>` onError, `Int32` retryCount, `TimeSpan` delay) | <para>Repeats the source observable sequence until it successfully terminates.</para>  <para>This is same as Retry().</para> | 
+| `IObservable<TSource>` | OnErrorRetry(this `IObservable<TSource>` source, `Action<TException>` onError, `Int32` retryCount, `TimeSpan` delay, `IScheduler` delayScheduler) | <para>Repeats the source observable sequence until it successfully terminates.</para>  <para>This is same as Retry().</para> | 
+| `IObservable<Pair<T>>` | Pairwise(this `IObservable<T>` source) | Projects old and new element of a sequence into a new form. | 
+| `IObservable<TR>` | Pairwise(this `IObservable<T>` source, `Func<T, T, TR>` selector) | Projects old and new element of a sequence into a new form. | 
 | `IConnectableObservable<T>` | Publish(this `IObservable<T>` source) |  | 
 | `IConnectableObservable<T>` | Publish(this `IObservable<T>` source, `T` initialValue) |  | 
 | `IConnectableObservable<T>` | PublishLast(this `IObservable<T>` source) |  | 
@@ -1767,7 +1658,7 @@ Static Methods
 | `IObservable<T>` | Repeat(`T` value, `Int32` repeatCount) |  | 
 | `IObservable<T>` | Repeat(`T` value, `Int32` repeatCount, `IScheduler` scheduler) |  | 
 | `IObservable<T>` | Repeat(this `IObservable<T>` source) |  | 
-| `IObservable<T>` | RepeatSafe(this `IObservable<T>` source) |  | 
+| `IObservable<T>` | RepeatSafe(this `IObservable<T>` source) | Same as Repeat() but if arriving contiguous "OnComplete" Repeat stops. | 
 | `IObservable<T>` | RepeatUntilDestroy(this `IObservable<T>` source, `GameObject` target) |  | 
 | `IObservable<T>` | RepeatUntilDestroy(this `IObservable<T>` source, `Component` target) |  | 
 | `IObservable<T>` | RepeatUntilDisable(this `IObservable<T>` source, `GameObject` target) |  | 
@@ -1781,31 +1672,33 @@ Static Methods
 | `IConnectableObservable<T>` | Replay(this `IObservable<T>` source, `Int32` bufferSize, `TimeSpan` window, `IScheduler` scheduler) |  | 
 | `IObservable<TSource>` | Retry(this `IObservable<TSource>` source) |  | 
 | `IObservable<TSource>` | Retry(this `IObservable<TSource>` source, `Int32` retryCount) |  | 
-| `IObservable<T>` | Return(`T` value) | Return single sequence Immediately, optimized for Unit(no allocate memory). | 
-| `IObservable<T>` | Return(`T` value, `IScheduler` scheduler) | Return single sequence Immediately, optimized for Unit(no allocate memory). | 
-| `IObservable<Unit>` | Return(`Unit` value) | Return single sequence Immediately, optimized for Unit(no allocate memory). | 
-| `IObservable<Boolean>` | Return(`Boolean` value) | Return single sequence Immediately, optimized for Unit(no allocate memory). | 
+| `IObservable<T>` | Return(`T` value) | Return single sequence Immediately. | 
+| `IObservable<T>` | Return(`T` value, `IScheduler` scheduler) | Return single sequence Immediately. | 
+| `IObservable<Unit>` | Return(`Unit` value) | Return single sequence Immediately. | 
+| `IObservable<Boolean>` | Return(`Boolean` value) | Return single sequence Immediately. | 
+| `IObservable<Int32>` | Return(`Int32` value) | Return single sequence Immediately. | 
 | `IObservable<Unit>` | ReturnUnit() | Same as Observable.Return(Unit.Default); but no allocate memory. | 
-| `IObservable<T>` | Sample(this `IObservable<T>` source, `TimeSpan` interval, `IScheduler` scheduler) |  | 
 | `IObservable<T>` | Sample(this `IObservable<T>` source, `TimeSpan` interval) |  | 
+| `IObservable<T>` | Sample(this `IObservable<T>` source, `TimeSpan` interval, `IScheduler` scheduler) |  | 
+| `IObservable<T>` | Sample(this `IObservable<T>` source, `IObservable<T2>` sampler) |  | 
 | `IObservable<T>` | SampleFrame(this `IObservable<T>` source, `Int32` frameCount, `FrameCountType` frameCountType = Update) |  | 
 | `IObservable<TSource>` | Scan(this `IObservable<TSource>` source, `Func<TSource, TSource, TSource>` accumulator) |  | 
 | `IObservable<TAccumulate>` | Scan(this `IObservable<TSource>` source, `TAccumulate` seed, `Func<TAccumulate, TSource, TAccumulate>` accumulator) |  | 
 | `IObservable<TR>` | Select(this `IObservable<T>` source, `Func<T, TR>` selector) |  | 
 | `IObservable<TR>` | Select(this `IObservable<T>` source, `Func<T, Int32, TR>` selector) |  | 
-| `IObservable<Unit>` | SelectMany(this `IObservable<T>` source, `IEnumerator` coroutine, `Boolean` publishEveryYield = False) |  | 
-| `IObservable<Unit>` | SelectMany(this `IObservable<T>` source, `Func<IEnumerator>` selector, `Boolean` publishEveryYield = False) |  | 
-| `IObservable<Unit>` | SelectMany(this `IObservable<T>` source, `Func<T, IEnumerator>` selector) |  | 
-| `IObservable<TR>` | SelectMany(this `IObservable<T>` source, `IObservable<TR>` other) |  | 
-| `IObservable<TR>` | SelectMany(this `IObservable<T>` source, `Func<T, IObservable<TR>>` selector) |  | 
-| `IObservable<TResult>` | SelectMany(this `IObservable<TSource>` source, `Func<TSource, Int32, IObservable<TResult>>` selector) |  | 
-| `IObservable<TR>` | SelectMany(this `IObservable<T>` source, `Func<T, IObservable<TC>>` collectionSelector, `Func<T, TC, TR>` resultSelector) |  | 
-| `IObservable<TResult>` | SelectMany(this `IObservable<TSource>` source, `Func<TSource, Int32, IObservable<TCollection>>` collectionSelector, `Func<TSource, Int32, TCollection, Int32, TResult>` resultSelector) |  | 
-| `IObservable<TResult>` | SelectMany(this `IObservable<TSource>` source, `Func<TSource, IEnumerable<TResult>>` selector) |  | 
-| `IObservable<TResult>` | SelectMany(this `IObservable<TSource>` source, `Func<TSource, Int32, IEnumerable<TResult>>` selector) |  | 
-| `IObservable<TResult>` | SelectMany(this `IObservable<TSource>` source, `Func<TSource, IEnumerable<TCollection>>` collectionSelector, `Func<TSource, TCollection, TResult>` resultSelector) |  | 
-| `IObservable<TResult>` | SelectMany(this `IObservable<TSource>` source, `Func<TSource, Int32, IEnumerable<TCollection>>` collectionSelector, `Func<TSource, Int32, TCollection, Int32, TResult>` resultSelector) |  | 
-| `IObservable<T>` | Share(this `IObservable<T>` source) |  | 
+| `IObservable<Unit>` | SelectMany(this `IObservable<T>` source, `IEnumerator` coroutine, `Boolean` publishEveryYield = False) | Note: publishEveryYield is always false. If you want to set true, use Observable.FromCoroutine(() =&gt; selector(x), true). This is workaround of Unity compiler's bug. | 
+| `IObservable<Unit>` | SelectMany(this `IObservable<T>` source, `Func<IEnumerator>` selector, `Boolean` publishEveryYield = False) | Note: publishEveryYield is always false. If you want to set true, use Observable.FromCoroutine(() =&gt; selector(x), true). This is workaround of Unity compiler's bug. | 
+| `IObservable<Unit>` | SelectMany(this `IObservable<T>` source, `Func<T, IEnumerator>` selector) | Note: publishEveryYield is always false. If you want to set true, use Observable.FromCoroutine(() =&gt; selector(x), true). This is workaround of Unity compiler's bug. | 
+| `IObservable<TResult>` | SelectMany(this `IObservable<TSource>` source, `Func<TSource, Int32, IEnumerable<TCollection>>` collectionSelector, `Func<TSource, Int32, TCollection, Int32, TResult>` resultSelector) | Note: publishEveryYield is always false. If you want to set true, use Observable.FromCoroutine(() =&gt; selector(x), true). This is workaround of Unity compiler's bug. | 
+| `IObservable<TR>` | SelectMany(this `IObservable<T>` source, `IObservable<TR>` other) | Note: publishEveryYield is always false. If you want to set true, use Observable.FromCoroutine(() =&gt; selector(x), true). This is workaround of Unity compiler's bug. | 
+| `IObservable<TR>` | SelectMany(this `IObservable<T>` source, `Func<T, IObservable<TR>>` selector) | Note: publishEveryYield is always false. If you want to set true, use Observable.FromCoroutine(() =&gt; selector(x), true). This is workaround of Unity compiler's bug. | 
+| `IObservable<TResult>` | SelectMany(this `IObservable<TSource>` source, `Func<TSource, Int32, IObservable<TResult>>` selector) | Note: publishEveryYield is always false. If you want to set true, use Observable.FromCoroutine(() =&gt; selector(x), true). This is workaround of Unity compiler's bug. | 
+| `IObservable<TR>` | SelectMany(this `IObservable<T>` source, `Func<T, IObservable<TC>>` collectionSelector, `Func<T, TC, TR>` resultSelector) | Note: publishEveryYield is always false. If you want to set true, use Observable.FromCoroutine(() =&gt; selector(x), true). This is workaround of Unity compiler's bug. | 
+| `IObservable<TResult>` | SelectMany(this `IObservable<TSource>` source, `Func<TSource, Int32, IObservable<TCollection>>` collectionSelector, `Func<TSource, Int32, TCollection, Int32, TResult>` resultSelector) | Note: publishEveryYield is always false. If you want to set true, use Observable.FromCoroutine(() =&gt; selector(x), true). This is workaround of Unity compiler's bug. | 
+| `IObservable<TResult>` | SelectMany(this `IObservable<TSource>` source, `Func<TSource, IEnumerable<TResult>>` selector) | Note: publishEveryYield is always false. If you want to set true, use Observable.FromCoroutine(() =&gt; selector(x), true). This is workaround of Unity compiler's bug. | 
+| `IObservable<TResult>` | SelectMany(this `IObservable<TSource>` source, `Func<TSource, Int32, IEnumerable<TResult>>` selector) | Note: publishEveryYield is always false. If you want to set true, use Observable.FromCoroutine(() =&gt; selector(x), true). This is workaround of Unity compiler's bug. | 
+| `IObservable<TResult>` | SelectMany(this `IObservable<TSource>` source, `Func<TSource, IEnumerable<TCollection>>` collectionSelector, `Func<TSource, TCollection, TResult>` resultSelector) | Note: publishEveryYield is always false. If you want to set true, use Observable.FromCoroutine(() =&gt; selector(x), true). This is workaround of Unity compiler's bug. | 
+| `IObservable<T>` | Share(this `IObservable<T>` source) | same as Publish().RefCount() | 
 | `IObservable<T>` | Single(this `IObservable<T>` source) |  | 
 | `IObservable<T>` | Single(this `IObservable<T>` source, `Func<T, Boolean>` predicate) |  | 
 | `IObservable<T>` | SingleOrDefault(this `IObservable<T>` source) |  | 
@@ -1824,10 +1717,10 @@ Static Methods
 | `IObservable<Unit>` | Start(`Action` action, `TimeSpan` timeSpan) |  | 
 | `IObservable<Unit>` | Start(`Action` action, `IScheduler` scheduler) |  | 
 | `IObservable<Unit>` | Start(`Action` action, `TimeSpan` timeSpan, `IScheduler` scheduler) |  | 
-| `Coroutine` | StartAsCoroutine(this `IObservable<T>` source, `Action<T>` onResult, `Action<Exception>` onError, `CancellationToken` cancel = null) |  | 
-| `Coroutine` | StartAsCoroutine(this `IObservable<T>` source, `CancellationToken` cancel = null) |  | 
-| `Coroutine` | StartAsCoroutine(this `IObservable<T>` source, `Action<T>` onResult, `CancellationToken` cancel = null) |  | 
-| `Coroutine` | StartAsCoroutine(this `IObservable<T>` source, `Action<Exception>` onError, `CancellationToken` cancel = null) |  | 
+| `Coroutine` | StartAsCoroutine(this `IObservable<T>` source, `CancellationToken` cancel = null) | AutoStart observable as coroutine. | 
+| `Coroutine` | StartAsCoroutine(this `IObservable<T>` source, `Action<T>` onResult, `CancellationToken` cancel = null) | AutoStart observable as coroutine. | 
+| `Coroutine` | StartAsCoroutine(this `IObservable<T>` source, `Action<Exception>` onError, `CancellationToken` cancel = null) | AutoStart observable as coroutine. | 
+| `Coroutine` | StartAsCoroutine(this `IObservable<T>` source, `Action<T>` onResult, `Action<Exception>` onError, `CancellationToken` cancel = null) | AutoStart observable as coroutine. | 
 | `IObservable<T>` | StartWith(this `IObservable<T>` source, `T` value) |  | 
 | `IObservable<T>` | StartWith(this `IObservable<T>` source, `Func<T>` valueFactory) |  | 
 | `IObservable<T>` | StartWith(this `IObservable<T>` source, `T[]` values) |  | 
@@ -1843,9 +1736,9 @@ Static Methods
 | `IObservable<T>` | Take(this `IObservable<T>` source, `Int32` count) |  | 
 | `IObservable<T>` | Take(this `IObservable<T>` source, `TimeSpan` duration) |  | 
 | `IObservable<T>` | Take(this `IObservable<T>` source, `TimeSpan` duration, `IScheduler` scheduler) |  | 
-| `IObservable<T>` | TakeLast(this `IObservable<T>` source, `TimeSpan` duration, `IScheduler` scheduler) |  | 
 | `IObservable<T>` | TakeLast(this `IObservable<T>` source, `Int32` count) |  | 
 | `IObservable<T>` | TakeLast(this `IObservable<T>` source, `TimeSpan` duration) |  | 
+| `IObservable<T>` | TakeLast(this `IObservable<T>` source, `TimeSpan` duration, `IScheduler` scheduler) |  | 
 | `IObservable<T>` | TakeUntil(this `IObservable<T>` source, `IObservable<TOther>` other) |  | 
 | `IObservable<T>` | TakeUntilDestroy(this `IObservable<T>` source, `Component` target) |  | 
 | `IObservable<T>` | TakeUntilDestroy(this `IObservable<T>` source, `GameObject` target) |  | 
@@ -1859,10 +1752,10 @@ Static Methods
 | `IObservable<TSource>` | ThrottleFirst(this `IObservable<TSource>` source, `TimeSpan` dueTime, `IScheduler` scheduler) |  | 
 | `IObservable<TSource>` | ThrottleFirstFrame(this `IObservable<TSource>` source, `Int32` frameCount, `FrameCountType` frameCountType = Update) |  | 
 | `IObservable<TSource>` | ThrottleFrame(this `IObservable<TSource>` source, `Int32` frameCount, `FrameCountType` frameCountType = Update) |  | 
-| `IObservable<T>` | Throw(`Exception` error) |  | 
-| `IObservable<T>` | Throw(`Exception` error, `T` witness) |  | 
-| `IObservable<T>` | Throw(`Exception` error, `IScheduler` scheduler) |  | 
-| `IObservable<T>` | Throw(`Exception` error, `IScheduler` scheduler, `T` witness) |  | 
+| `IObservable<T>` | Throw(`Exception` error) | Empty Observable. Returns only onError. | 
+| `IObservable<T>` | Throw(`Exception` error, `T` witness) | Empty Observable. Returns only onError. | 
+| `IObservable<T>` | Throw(`Exception` error, `IScheduler` scheduler) | Empty Observable. Returns only onError. | 
+| `IObservable<T>` | Throw(`Exception` error, `IScheduler` scheduler, `T` witness) | Empty Observable. Returns only onError. | 
 | `IObservable<TimeInterval<TSource>>` | TimeInterval(this `IObservable<TSource>` source) |  | 
 | `IObservable<TimeInterval<TSource>>` | TimeInterval(this `IObservable<TSource>` source, `IScheduler` scheduler) |  | 
 | `IObservable<T>` | Timeout(this `IObservable<T>` source, `TimeSpan` dueTime) |  | 
@@ -1870,14 +1763,14 @@ Static Methods
 | `IObservable<T>` | Timeout(this `IObservable<T>` source, `DateTimeOffset` dueTime) |  | 
 | `IObservable<T>` | Timeout(this `IObservable<T>` source, `DateTimeOffset` dueTime, `IScheduler` scheduler) |  | 
 | `IObservable<T>` | TimeoutFrame(this `IObservable<T>` source, `Int32` frameCount, `FrameCountType` frameCountType = Update) |  | 
+| `IObservable<Int64>` | Timer(`TimeSpan` dueTime, `TimeSpan` period, `IScheduler` scheduler) |  | 
+| `IObservable<Int64>` | Timer(`DateTimeOffset` dueTime, `TimeSpan` period, `IScheduler` scheduler) |  | 
 | `IObservable<Int64>` | Timer(`TimeSpan` dueTime) |  | 
 | `IObservable<Int64>` | Timer(`DateTimeOffset` dueTime) |  | 
 | `IObservable<Int64>` | Timer(`TimeSpan` dueTime, `TimeSpan` period) |  | 
 | `IObservable<Int64>` | Timer(`DateTimeOffset` dueTime, `TimeSpan` period) |  | 
 | `IObservable<Int64>` | Timer(`TimeSpan` dueTime, `IScheduler` scheduler) |  | 
 | `IObservable<Int64>` | Timer(`DateTimeOffset` dueTime, `IScheduler` scheduler) |  | 
-| `IObservable<Int64>` | Timer(`TimeSpan` dueTime, `TimeSpan` period, `IScheduler` scheduler) |  | 
-| `IObservable<Int64>` | Timer(`DateTimeOffset` dueTime, `TimeSpan` period, `IScheduler` scheduler) |  | 
 | `IObservable<Int64>` | TimerFrame(`Int32` dueTimeFrameCount, `FrameCountType` frameCountType = Update) |  | 
 | `IObservable<Int64>` | TimerFrame(`Int32` dueTimeFrameCount, `Int32` periodFrameCount, `FrameCountType` frameCountType = Update) |  | 
 | `IObservable<Timestamped<TSource>>` | Timestamp(this `IObservable<TSource>` source) |  | 
@@ -1887,31 +1780,32 @@ Static Methods
 | `Func<IObservable<T>>` | ToAsync(`Func<T>` function, `IScheduler` scheduler) |  | 
 | `Func<IObservable<Unit>>` | ToAsync(`Action` action) |  | 
 | `Func<IObservable<Unit>>` | ToAsync(`Action` action, `IScheduler` scheduler) |  | 
-| `IEnumerator` | ToAwaitableEnumerator(this `IObservable<T>` source, `CancellationToken` cancel = null) |  | 
-| `IEnumerator` | ToAwaitableEnumerator(this `IObservable<T>` source, `Action<T>` onResult, `CancellationToken` cancel = null) |  | 
-| `IEnumerator` | ToAwaitableEnumerator(this `IObservable<T>` source, `Action<Exception>` onError, `CancellationToken` cancel = null) |  | 
-| `IEnumerator` | ToAwaitableEnumerator(this `IObservable<T>` source, `Action<T>` onResult, `Action<Exception>` onError, `CancellationToken` cancel = null) |  | 
+| `IEnumerator` | ToAwaitableEnumerator(this `IObservable<T>` source, `CancellationToken` cancel = null) | Convert to awaitable IEnumerator. | 
+| `IEnumerator` | ToAwaitableEnumerator(this `IObservable<T>` source, `Action<T>` onResult, `CancellationToken` cancel = null) | Convert to awaitable IEnumerator. | 
+| `IEnumerator` | ToAwaitableEnumerator(this `IObservable<T>` source, `Action<Exception>` onError, `CancellationToken` cancel = null) | Convert to awaitable IEnumerator. | 
+| `IEnumerator` | ToAwaitableEnumerator(this `IObservable<T>` source, `Action<T>` onResult, `Action<Exception>` onError, `CancellationToken` cancel = null) | Convert to awaitable IEnumerator. | 
 | `IObservable<IList<T>>` | ToList(this `IObservable<T>` source) |  | 
 | `IObservable<Unit>` | ToObservable(this `IEnumerator` coroutine, `Boolean` publishEveryYield = False) |  | 
 | `IObservable<T>` | ToObservable(this `IEnumerable<T>` source) |  | 
 | `IObservable<T>` | ToObservable(this `IEnumerable<T>` source, `IScheduler` scheduler) |  | 
-| `ObservableYieldInstruction<Unit>` | ToYieldInstruction(this `IEnumerator` coroutine) |  | 
-| `ObservableYieldInstruction<Unit>` | ToYieldInstruction(this `IEnumerator` coroutine, `Boolean` throwOnError) |  | 
-| `ObservableYieldInstruction<Unit>` | ToYieldInstruction(this `IEnumerator` coroutine, `CancellationToken` cancellationToken) |  | 
-| `ObservableYieldInstruction<Unit>` | ToYieldInstruction(this `IEnumerator` coroutine, `Boolean` throwOnError, `CancellationToken` cancellationToken) |  | 
-| `ObservableYieldInstruction<T>` | ToYieldInstruction(this `IObservable<T>` source) |  | 
-| `ObservableYieldInstruction<T>` | ToYieldInstruction(this `IObservable<T>` source, `CancellationToken` cancel) |  | 
-| `ObservableYieldInstruction<T>` | ToYieldInstruction(this `IObservable<T>` source, `Boolean` throwOnError) |  | 
-| `ObservableYieldInstruction<T>` | ToYieldInstruction(this `IObservable<T>` source, `Boolean` throwOnError, `CancellationToken` cancel) |  | 
+| `ObservableYieldInstruction<T>` | ToYieldInstruction(this `IObservable<T>` source, `CancellationToken` cancel) | Convert to yieldable IEnumerator. e.g. yield return source.ToYieldInstruction();.  If needs last result, you can take ObservableYieldInstruction.HasResult/Result property.  This overload throws exception if received OnError events(same as coroutine). | 
+| `ObservableYieldInstruction<T>` | ToYieldInstruction(this `IObservable<T>` source, `Boolean` throwOnError) | Convert to yieldable IEnumerator. e.g. yield return source.ToYieldInstruction();.  If needs last result, you can take ObservableYieldInstruction.HasResult/Result property.  This overload throws exception if received OnError events(same as coroutine). | 
+| `ObservableYieldInstruction<T>` | ToYieldInstruction(this `IObservable<T>` source, `Boolean` throwOnError, `CancellationToken` cancel) | Convert to yieldable IEnumerator. e.g. yield return source.ToYieldInstruction();.  If needs last result, you can take ObservableYieldInstruction.HasResult/Result property.  This overload throws exception if received OnError events(same as coroutine). | 
+| `ObservableYieldInstruction<Unit>` | ToYieldInstruction(this `IEnumerator` coroutine) | Convert to yieldable IEnumerator. e.g. yield return source.ToYieldInstruction();.  If needs last result, you can take ObservableYieldInstruction.HasResult/Result property.  This overload throws exception if received OnError events(same as coroutine). | 
+| `ObservableYieldInstruction<Unit>` | ToYieldInstruction(this `IEnumerator` coroutine, `Boolean` throwOnError) | Convert to yieldable IEnumerator. e.g. yield return source.ToYieldInstruction();.  If needs last result, you can take ObservableYieldInstruction.HasResult/Result property.  This overload throws exception if received OnError events(same as coroutine). | 
+| `ObservableYieldInstruction<Unit>` | ToYieldInstruction(this `IEnumerator` coroutine, `CancellationToken` cancellationToken) | Convert to yieldable IEnumerator. e.g. yield return source.ToYieldInstruction();.  If needs last result, you can take ObservableYieldInstruction.HasResult/Result property.  This overload throws exception if received OnError events(same as coroutine). | 
+| `ObservableYieldInstruction<Unit>` | ToYieldInstruction(this `IEnumerator` coroutine, `Boolean` throwOnError, `CancellationToken` cancellationToken) | Convert to yieldable IEnumerator. e.g. yield return source.ToYieldInstruction();.  If needs last result, you can take ObservableYieldInstruction.HasResult/Result property.  This overload throws exception if received OnError events(same as coroutine). | 
+| `ObservableYieldInstruction<T>` | ToYieldInstruction(this `IObservable<T>` source) | Convert to yieldable IEnumerator. e.g. yield return source.ToYieldInstruction();.  If needs last result, you can take ObservableYieldInstruction.HasResult/Result property.  This overload throws exception if received OnError events(same as coroutine). | 
 | `T` | Wait(this `IObservable<T>` source) |  | 
 | `T` | Wait(this `IObservable<T>` source, `TimeSpan` timeout) |  | 
-| `IObservable<T[]>` | WhenAll(`IObservable`1[]` sources) | Specialized for single async operations like Task.WhenAll, Zip.Take(1). | 
-| `IObservable<Unit>` | WhenAll(`IObservable`1[]` sources) | Specialized for single async operations like Task.WhenAll, Zip.Take(1). | 
-| `IObservable<T[]>` | WhenAll(this `IEnumerable<IObservable<T>>` sources) | Specialized for single async operations like Task.WhenAll, Zip.Take(1). | 
-| `IObservable<Unit>` | WhenAll(this `IEnumerable<IObservable<Unit>>` sources) | Specialized for single async operations like Task.WhenAll, Zip.Take(1). | 
+| `IObservable<T[]>` | WhenAll(`IObservable`1[]` sources) | <para>Specialized for single async operations like Task.WhenAll, Zip.Take(1).</para>  <para>If sequence is empty, return T[0] array.</para> | 
+| `IObservable<Unit>` | WhenAll(`IObservable`1[]` sources) | <para>Specialized for single async operations like Task.WhenAll, Zip.Take(1).</para>  <para>If sequence is empty, return T[0] array.</para> | 
+| `IObservable<T[]>` | WhenAll(this `IEnumerable<IObservable<T>>` sources) | <para>Specialized for single async operations like Task.WhenAll, Zip.Take(1).</para>  <para>If sequence is empty, return T[0] array.</para> | 
+| `IObservable<Unit>` | WhenAll(this `IEnumerable<IObservable<Unit>>` sources) | <para>Specialized for single async operations like Task.WhenAll, Zip.Take(1).</para>  <para>If sequence is empty, return T[0] array.</para> | 
 | `IObservable<T>` | Where(this `IObservable<T>` source, `Func<T, Boolean>` predicate) |  | 
 | `IObservable<T>` | Where(this `IObservable<T>` source, `Func<T, Int32, Boolean>` predicate) |  | 
 | `IObservable<TResult>` | WithLatestFrom(this `IObservable<TLeft>` left, `IObservable<TRight>` right, `Func<TLeft, TRight, TResult>` selector) |  | 
+| `IObservable<TR>` | Zip(this `IObservable<T1>` source1, `IObservable<T2>` source2, `IObservable<T3>` source3, `IObservable<T4>` source4, `IObservable<T5>` source5, `IObservable<T6>` source6, `IObservable<T7>` source7, `ZipFunc<T1, T2, T3, T4, T5, T6, T7, TR>` resultSelector) |  | 
 | `IObservable<TResult>` | Zip(this `IObservable<TLeft>` left, `IObservable<TRight>` right, `Func<TLeft, TRight, TResult>` selector) |  | 
 | `IObservable<IList<T>>` | Zip(this `IEnumerable<IObservable<T>>` sources) |  | 
 | `IObservable<IList<T>>` | Zip(`IObservable`1[]` sources) |  | 
@@ -1919,7 +1813,6 @@ Static Methods
 | `IObservable<TR>` | Zip(this `IObservable<T1>` source1, `IObservable<T2>` source2, `IObservable<T3>` source3, `IObservable<T4>` source4, `ZipFunc<T1, T2, T3, T4, TR>` resultSelector) |  | 
 | `IObservable<TR>` | Zip(this `IObservable<T1>` source1, `IObservable<T2>` source2, `IObservable<T3>` source3, `IObservable<T4>` source4, `IObservable<T5>` source5, `ZipFunc<T1, T2, T3, T4, T5, TR>` resultSelector) |  | 
 | `IObservable<TR>` | Zip(this `IObservable<T1>` source1, `IObservable<T2>` source2, `IObservable<T3>` source3, `IObservable<T4>` source4, `IObservable<T5>` source5, `IObservable<T6>` source6, `ZipFunc<T1, T2, T3, T4, T5, T6, TR>` resultSelector) |  | 
-| `IObservable<TR>` | Zip(this `IObservable<T1>` source1, `IObservable<T2>` source2, `IObservable<T3>` source3, `IObservable<T4>` source4, `IObservable<T5>` source5, `IObservable<T6>` source6, `IObservable<T7>` source7, `ZipFunc<T1, T2, T3, T4, T5, T6, T7, TR>` resultSelector) |  | 
 | `IObservable<TResult>` | ZipLatest(this `IObservable<TLeft>` left, `IObservable<TRight>` right, `Func<TLeft, TRight, TResult>` selector) |  | 
 | `IObservable<IList<T>>` | ZipLatest(this `IEnumerable<IObservable<T>>` sources) |  | 
 | `IObservable<IList<TSource>>` | ZipLatest(`IObservable`1[]` sources) |  | 
@@ -2030,8 +1923,9 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `IObservable<TProperty>` | ObserveEveryValueChanged(this `TSource` source, `Func<TSource, TProperty>` propertySelector, `FrameCountType` frameCountType = Update) |  | 
-| `IObservable<TProperty>` | ObserveEveryValueChanged(this `TSource` source, `Func<TSource, TProperty>` propertySelector, `FrameCountType` frameCountType, `IEqualityComparer<TProperty>` comparer) |  | 
+| `IObservable<TProperty>` | ObserveEveryValueChanged(this `TSource` source, `Func<TSource, TProperty>` propertySelector, `FrameCountType` frameCountType = Update, `Boolean` fastDestroyCheck = False) | Publish target property when value is changed. If source is destroyed/destructed, publish OnCompleted. | 
+| `IObservable<TProperty>` | ObserveEveryValueChanged(this `TSource` source, `Func<TSource, TProperty>` propertySelector, `FrameCountType` frameCountType, `IEqualityComparer<TProperty>` comparer) | Publish target property when value is changed. If source is destroyed/destructed, publish OnCompleted. | 
+| `IObservable<TProperty>` | ObserveEveryValueChanged(this `TSource` source, `Func<TSource, TProperty>` propertySelector, `FrameCountType` frameCountType, `IEqualityComparer<TProperty>` comparer, `Boolean` fastDestroyCheck) | Publish target property when value is changed. If source is destroyed/destructed, publish OnCompleted. | 
 
 
 ## `Observer`
@@ -2112,85 +2006,12 @@ Methods
 | `String` | ToString() |  | 
 
 
-## `PresenterBase`
-
-[Obsolete]PresenterBase can control dependency of presenter's hierarchy.
-```csharp
-public abstract class UniRx.PresenterBase
-    : PresenterBase<Unit>, IPresenter
-
-```
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `void` | BeforeInitialize(`Unit` argument) | Same as Start but called before children initialized, it's chance for propagate argument to children. | 
-| `void` | BeforeInitialize() | Same as Start but called before children initialized, it's chance for propagate argument to children. | 
-| `void` | ForceInitialize() | Force Start BeforeInitialize/Initialize. If you create presenter dynamically, maybe useful. | 
-| `void` | Initialize(`Unit` argument) | Same as Start but called after all children are initialized. | 
-| `void` | Initialize() | Same as Start but called after all children are initialized. | 
-
-
-## `PresenterBase<T>`
-
-[Obsolete]PresenterBase can control dependency of presenter's hierarchy.
-```csharp
-public abstract class UniRx.PresenterBase<T>
-    : MonoBehaviour, IPresenter
-
-```
-
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `IPresenter[]` | Children | Dependency on hierarchy of this presenter. If Children is empty, you can return this.EmptyChildren. | 
-| `IPresenter` | Parent |  | 
-
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `void` | Awake() | Infrastructure method called by UnityEngine. If you needs override Awake, override OnAwake. | 
-| `void` | BeforeInitialize(`T` argument) | Same as Start but called before children initialized, it's chance for propagate argument to children. | 
-| `void` | ForceInitialize(`T` argument) | Force Start BeforeInitialize/Initialize. If you create presenter dynamically, maybe useful. | 
-| `void` | Initialize(`T` argument) | Same as Start but called after all children are initialized. | 
-| `IObservable<Unit>` | InitializeAsObservable() | Observable sequence called after initialize completed. | 
-| `void` | OnAwake() | An alternative of Awake. | 
-| `void` | PropagateArgument(`T` argument) | Propagate(Set) argument. | 
-| `void` | Start() | Infrastructure method called by UnityEngine. don't call directly, don't override, don't hide! | 
-
-
-Static Fields
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `IPresenter[]` | EmptyChildren |  | 
-
-
-## `Progress<T>`
-
-```csharp
-public class UniRx.Progress<T>
-    : IProgress<T>
-
-```
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `void` | Report(`T` value) |  | 
-
-
 ## `QuaternionReactiveProperty`
 
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.QuaternionReactiveProperty
-    : ReactiveProperty<Quaternion>, IReactiveProperty<Quaternion>, IReadOnlyReactiveProperty<Quaternion>, IObservable<Quaternion>, IDisposable, IOptimizedObservable<Quaternion>
+    : ReactiveProperty<Quaternion>, IReactiveProperty<Quaternion>, IReadOnlyReactiveProperty<Quaternion>, IObservable<Quaternion>, IDisposable, IOptimizedObservable<Quaternion>, IObserverLinkedList<Quaternion>
 
 ```
 
@@ -2262,7 +2083,7 @@ Static Methods
 
 ## `ReactiveCommand`
 
-Represents ReactiveCommand<Unit>
+Represents ReactiveCommand&lt;Unit&gt;
 ```csharp
 public class UniRx.ReactiveCommand
     : ReactiveCommand<Unit>, IReactiveCommand<Unit>, IObservable<Unit>, IDisposable
@@ -2301,6 +2122,7 @@ Methods
 | `Boolean` | Execute(`T` parameter) | Push parameter to subscribers when CanExecute. | 
 | `void` | ForceExecute(`T` parameter) | Force push parameter to subscribers. | 
 | `IDisposable` | Subscribe(`IObserver<T>` observer) | Subscribe execute. | 
+| `UniTask<T>` | WaitUntilExecuteAsync() |  | 
 
 
 ## `ReactiveCommandExtensions`
@@ -2314,9 +2136,10 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `IDisposable` | BindTo(this `ReactiveCommand<Unit>` command, `Button` button) | Bind RaectiveCommand to button's interactable and onClick. | 
+| `IDisposable` | BindTo(this `IReactiveCommand<Unit>` command, `Button` button) | Bind ReactiveCommand to button's interactable and onClick. | 
 | `IDisposable` | BindToButtonOnClick(this `IObservable<Boolean>` canExecuteSource, `Button` button, `Action<Unit>` onClick, `Boolean` initialValue = True) | Bind canExecuteSource to button's interactable and onClick and register onClick action to command. | 
-| `IDisposable` | BindToOnClick(this `ReactiveCommand<Unit>` command, `Button` button, `Action<Unit>` onClick) | Bind RaectiveCommand to button's interactable and onClick and register onClick action to command. | 
+| `IDisposable` | BindToOnClick(this `IReactiveCommand<Unit>` command, `Button` button, `Action<Unit>` onClick) | Bind ReactiveCommand to button's interactable and onClick and register onClick action to command. | 
+| `Awaiter<T>` | GetAwaiter(this `IReactiveCommand<T>` command) |  | 
 | `ReactiveCommand` | ToReactiveCommand(this `IObservable<Boolean>` canExecuteSource, `Boolean` initialValue = True) | Create non parameter commands. CanExecute is changed from canExecute sequence. | 
 | `ReactiveCommand<T>` | ToReactiveCommand(this `IObservable<Boolean>` canExecuteSource, `Boolean` initialValue = True) | Create non parameter commands. CanExecute is changed from canExecute sequence. | 
 
@@ -2351,7 +2174,7 @@ Methods
 | `Enumerator<TKey, TValue>` | GetEnumerator() |  | 
 | `void` | GetObjectData(`SerializationInfo` info, `StreamingContext` context) |  | 
 | `IObservable<DictionaryAddEvent<TKey, TValue>>` | ObserveAdd() |  | 
-| `IObservable<Int32>` | ObserveCountChanged() |  | 
+| `IObservable<Int32>` | ObserveCountChanged(`Boolean` notifyCurrentCount = False) |  | 
 | `IObservable<DictionaryRemoveEvent<TKey, TValue>>` | ObserveRemove() |  | 
 | `IObservable<DictionaryReplaceEvent<TKey, TValue>>` | ObserveReplace() |  | 
 | `IObservable<Unit>` | ObserveReset() |  | 
@@ -2379,7 +2202,7 @@ Static Methods
 Lightweight property broker.
 ```csharp
 public class UniRx.ReactiveProperty<T>
-    : IReactiveProperty<T>, IReadOnlyReactiveProperty<T>, IObservable<T>, IDisposable, IOptimizedObservable<T>
+    : IReactiveProperty<T>, IReadOnlyReactiveProperty<T>, IObservable<T>, IDisposable, IOptimizedObservable<T>, IObserverLinkedList<T>
 
 ```
 
@@ -2403,11 +2226,12 @@ Methods
 | `void` | SetValueAndForceNotify(`T` value) |  | 
 | `IDisposable` | Subscribe(`IObserver<T>` observer) |  | 
 | `String` | ToString() |  | 
+| `UniTask<T>` | WaitUntilValueChangedAsync() |  | 
 
 
 ## `ReactivePropertyExtensions`
 
-Extension methods of ReactiveProperty<T>
+Extension methods of ReactiveProperty&lt;T&gt;
 ```csharp
 public static class UniRx.ReactivePropertyExtensions
 
@@ -2419,13 +2243,14 @@ Static Methods
 | --- | --- | --- | 
 | `IObservable<Boolean>` | CombineLatestValuesAreAllFalse(this `IEnumerable<IObservable<Boolean>>` sources) | Lastest values of each sequence are all false. | 
 | `IObservable<Boolean>` | CombineLatestValuesAreAllTrue(this `IEnumerable<IObservable<Boolean>>` sources) | Lastest values of each sequence are all true. | 
+| `Awaiter<T>` | GetAwaiter(this `IReadOnlyReactiveProperty<T>` source) |  | 
 | `IObservable<T>` | SkipLatestValueOnSubscribe(this `IReadOnlyReactiveProperty<T>` source) |  | 
-| `ReactiveProperty<T>` | ToReactiveProperty(this `IObservable<T>` source) |  | 
-| `ReactiveProperty<T>` | ToReactiveProperty(this `IObservable<T>` source, `T` initialValue) |  | 
+| `IReadOnlyReactiveProperty<T>` | ToReactiveProperty(this `IObservable<T>` source) |  | 
+| `IReadOnlyReactiveProperty<T>` | ToReactiveProperty(this `IObservable<T>` source, `T` initialValue) |  | 
 | `ReadOnlyReactiveProperty<T>` | ToReadOnlyReactiveProperty(this `IObservable<T>` source) |  | 
 | `ReadOnlyReactiveProperty<T>` | ToReadOnlyReactiveProperty(this `IObservable<T>` source, `T` initialValue) |  | 
-| `ReadOnlyReactiveProperty<T>` | ToSequentialReadOnlyReactiveProperty(this `IObservable<T>` source) |  | 
-| `ReadOnlyReactiveProperty<T>` | ToSequentialReadOnlyReactiveProperty(this `IObservable<T>` source, `T` initialValue) |  | 
+| `ReadOnlyReactiveProperty<T>` | ToSequentialReadOnlyReactiveProperty(this `IObservable<T>` source) | Create ReadOnlyReactiveProperty with distinctUntilChanged: false. | 
+| `ReadOnlyReactiveProperty<T>` | ToSequentialReadOnlyReactiveProperty(this `IObservable<T>` source, `T` initialValue) | Create ReadOnlyReactiveProperty with distinctUntilChanged: false. | 
 
 
 ## `ReadOnlyReactiveProperty<T>`
@@ -2433,7 +2258,7 @@ Static Methods
 Lightweight property broker.
 ```csharp
 public class UniRx.ReadOnlyReactiveProperty<T>
-    : IReadOnlyReactiveProperty<T>, IObservable<T>, IDisposable, IOptimizedObservable<T>
+    : IReadOnlyReactiveProperty<T>, IObservable<T>, IDisposable, IOptimizedObservable<T>, IObserverLinkedList<T>, IObserver<T>
 
 ```
 
@@ -2455,6 +2280,7 @@ Methods
 | `Boolean` | IsRequiredSubscribeOnCurrentThread() |  | 
 | `IDisposable` | Subscribe(`IObserver<T>` observer) |  | 
 | `String` | ToString() |  | 
+| `UniTask<T>` | WaitUntilValueChangedAsync() |  | 
 
 
 ## `RectReactiveProperty`
@@ -2462,7 +2288,7 @@ Methods
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.RectReactiveProperty
-    : ReactiveProperty<Rect>, IReactiveProperty<Rect>, IReadOnlyReactiveProperty<Rect>, IObservable<Rect>, IDisposable, IOptimizedObservable<Rect>
+    : ReactiveProperty<Rect>, IReactiveProperty<Rect>, IReadOnlyReactiveProperty<Rect>, IObservable<Rect>, IDisposable, IOptimizedObservable<Rect>, IObserverLinkedList<Rect>
 
 ```
 
@@ -2475,7 +2301,7 @@ Properties
 
 ## `RefCountDisposable`
 
-Represents a disposable resource that only disposes its underlying disposable resource when all dependent disposable objects have been disposed.
+Represents a disposable resource that only disposes its underlying disposable resource when all <see cref="M:UniRx.RefCountDisposable.GetDisposable">dependent disposable objects</see> have been disposed.
 ```csharp
 public class UniRx.RefCountDisposable
     : ICancelable, IDisposable
@@ -2707,7 +2533,7 @@ Static Methods
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.StringReactiveProperty
-    : ReactiveProperty<String>, IReactiveProperty<String>, IReadOnlyReactiveProperty<String>, IObservable<String>, IDisposable, IOptimizedObservable<String>
+    : ReactiveProperty<String>, IReactiveProperty<String>, IReadOnlyReactiveProperty<String>, IObservable<String>, IDisposable, IOptimizedObservable<String>, IObserverLinkedList<String>
 
 ```
 
@@ -2753,6 +2579,28 @@ Static Methods
 | `ISubject<T>` | Synchronize(this `ISubject<T>` subject, `Object` gate) |  | 
 
 
+## `TaskObservableExtensions`
+
+Provides a set of static methods for converting tasks to observable sequences.
+```csharp
+public static class UniRx.TaskObservableExtensions
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IObservable<Unit>` | ToObservable(this `Task` task) | Returns an observable sequence that signals when the task completes. | 
+| `IObservable<Unit>` | ToObservable(this `Task` task, `IScheduler` scheduler) | Returns an observable sequence that signals when the task completes. | 
+| `IObservable<TResult>` | ToObservable(this `Task<TResult>` task) | Returns an observable sequence that signals when the task completes. | 
+| `IObservable<TResult>` | ToObservable(this `Task<TResult>` task, `IScheduler` scheduler) | Returns an observable sequence that signals when the task completes. | 
+| `Task<TResult>` | ToTask(this `IObservable<TResult>` observable) | Returns a task that will receive the last value or the exception produced by the observable sequence. | 
+| `Task<TResult>` | ToTask(this `IObservable<TResult>` observable, `Object` state) | Returns a task that will receive the last value or the exception produced by the observable sequence. | 
+| `Task<TResult>` | ToTask(this `IObservable<TResult>` observable, `CancellationToken` cancellationToken) | Returns a task that will receive the last value or the exception produced by the observable sequence. | 
+| `Task<TResult>` | ToTask(this `IObservable<TResult>` observable, `CancellationToken` cancellationToken, `Object` state) | Returns a task that will receive the last value or the exception produced by the observable sequence. | 
+
+
 ## `TimeInterval<T>`
 
 Represents a value associated with time interval information.  The time interval can represent the time it took to produce the value, the interval relative to a previous value, the value's delivery time relative to a base, etc.
@@ -2774,15 +2622,15 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Boolean` | Equals(`TimeInterval<T>` other) | Determines whether the current TimeInterval<T> value has the same Value and Interval as a specified TimeInterval<T> value. | 
-| `Boolean` | Equals(`Object` obj) | Determines whether the current TimeInterval<T> value has the same Value and Interval as a specified TimeInterval<T> value. | 
-| `Int32` | GetHashCode() | Returns the hash code for the current TimeInterval<T> value. | 
-| `String` | ToString() | Returns a string representation of the current TimeInterval<T> value. | 
+| `Boolean` | Equals(`TimeInterval<T>` other) | Determines whether the current TimeInterval&lt;T&gt; value has the same Value and Interval as a specified TimeInterval&lt;T&gt; value. | 
+| `Boolean` | Equals(`Object` obj) | Determines whether the current TimeInterval&lt;T&gt; value has the same Value and Interval as a specified TimeInterval&lt;T&gt; value. | 
+| `Int32` | GetHashCode() | Returns the hash code for the current TimeInterval&lt;T&gt; value. | 
+| `String` | ToString() | Returns a string representation of the current TimeInterval&lt;T&gt; value. | 
 
 
 ## `Timestamped`
 
-A helper class with a factory method for creating Timestamped<T> instances.
+A helper class with a factory method for creating Timestamped&lt;T&gt; instances.
 ```csharp
 public static class UniRx.Timestamped
 
@@ -2792,7 +2640,7 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Timestamped<T>` | Create(`T` value, `DateTimeOffset` timestamp) |  | 
+| `Timestamped<T>` | Create(`T` value, `DateTimeOffset` timestamp) | Creates an instance of a Timestamped&lt;T&gt;.  This is syntactic sugar that uses type inference  to avoid specifying a type in a constructor call, which is very useful when using anonymous types. | 
 
 
 ## `Timestamped<T>`
@@ -2816,259 +2664,10 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Boolean` | Equals(`Timestamped<T>` other) | Determines whether the current Timestamped<T> value has the same Value and Timestamp as a specified Timestamped<T> value. | 
-| `Boolean` | Equals(`Object` obj) | Determines whether the current Timestamped<T> value has the same Value and Timestamp as a specified Timestamped<T> value. | 
-| `Int32` | GetHashCode() | Returns the hash code for the current Timestamped<T> value. | 
-| `String` | ToString() | Returns a string representation of the current Timestamped<T> value. | 
-
-
-## `Tuple`
-
-```csharp
-public static class UniRx.Tuple
-
-```
-
-Static Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Tuple<T1, T2, T3, T4, T5, T6, T7, Tuple<T8>>` | Create(`T1` item1, `T2` item2, `T3` item3, `T4` item4, `T5` item5, `T6` item6, `T7` item7, `T8` item8) |  | 
-| `Tuple<T1, T2, T3, T4, T5, T6, T7>` | Create(`T1` item1, `T2` item2, `T3` item3, `T4` item4, `T5` item5, `T6` item6, `T7` item7) |  | 
-| `Tuple<T1, T2, T3, T4, T5, T6>` | Create(`T1` item1, `T2` item2, `T3` item3, `T4` item4, `T5` item5, `T6` item6) |  | 
-| `Tuple<T1, T2, T3, T4, T5>` | Create(`T1` item1, `T2` item2, `T3` item3, `T4` item4, `T5` item5) |  | 
-| `Tuple<T1, T2, T3, T4>` | Create(`T1` item1, `T2` item2, `T3` item3, `T4` item4) |  | 
-| `Tuple<T1, T2, T3>` | Create(`T1` item1, `T2` item2, `T3` item3) |  | 
-| `Tuple<T1, T2>` | Create(`T1` item1, `T2` item2) |  | 
-| `Tuple<T1>` | Create(`T1` item1) |  | 
-
-
-## `Tuple<T1>`
-
-```csharp
-public struct UniRx.Tuple<T1>
-    : IStructuralEquatable, IStructuralComparable, IComparable, ITuple, IEquatable<Tuple<T1>>
-
-```
-
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `T1` | Item1 |  | 
-
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Boolean` | Equals(`Object` obj) |  | 
-| `Boolean` | Equals(`Tuple<T1>` other) |  | 
-| `Int32` | GetHashCode() |  | 
-| `String` | ToString() |  | 
-
-
-## `Tuple<T1, T2>`
-
-```csharp
-public struct UniRx.Tuple<T1, T2>
-    : IStructuralEquatable, IStructuralComparable, IComparable, ITuple, IEquatable<Tuple<T1, T2>>
-
-```
-
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `T1` | Item1 |  | 
-| `T2` | Item2 |  | 
-
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Boolean` | Equals(`Object` obj) |  | 
-| `Boolean` | Equals(`Tuple<T1, T2>` other) |  | 
-| `Int32` | GetHashCode() |  | 
-| `String` | ToString() |  | 
-
-
-## `Tuple<T1, T2, T3>`
-
-```csharp
-public struct UniRx.Tuple<T1, T2, T3>
-    : IStructuralEquatable, IStructuralComparable, IComparable, ITuple, IEquatable<Tuple<T1, T2, T3>>
-
-```
-
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `T1` | Item1 |  | 
-| `T2` | Item2 |  | 
-| `T3` | Item3 |  | 
-
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Boolean` | Equals(`Object` obj) |  | 
-| `Boolean` | Equals(`Tuple<T1, T2, T3>` other) |  | 
-| `Int32` | GetHashCode() |  | 
-| `String` | ToString() |  | 
-
-
-## `Tuple<T1, T2, T3, T4>`
-
-```csharp
-public struct UniRx.Tuple<T1, T2, T3, T4>
-    : IStructuralEquatable, IStructuralComparable, IComparable, ITuple, IEquatable<Tuple<T1, T2, T3, T4>>
-
-```
-
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `T1` | Item1 |  | 
-| `T2` | Item2 |  | 
-| `T3` | Item3 |  | 
-| `T4` | Item4 |  | 
-
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Boolean` | Equals(`Object` obj) |  | 
-| `Boolean` | Equals(`Tuple<T1, T2, T3, T4>` other) |  | 
-| `Int32` | GetHashCode() |  | 
-| `String` | ToString() |  | 
-
-
-## `Tuple<T1, T2, T3, T4, T5>`
-
-```csharp
-public struct UniRx.Tuple<T1, T2, T3, T4, T5>
-    : IStructuralEquatable, IStructuralComparable, IComparable, ITuple, IEquatable<Tuple<T1, T2, T3, T4, T5>>
-
-```
-
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `T1` | Item1 |  | 
-| `T2` | Item2 |  | 
-| `T3` | Item3 |  | 
-| `T4` | Item4 |  | 
-| `T5` | Item5 |  | 
-
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Boolean` | Equals(`Object` obj) |  | 
-| `Boolean` | Equals(`Tuple<T1, T2, T3, T4, T5>` other) |  | 
-| `Int32` | GetHashCode() |  | 
-| `String` | ToString() |  | 
-
-
-## `Tuple<T1, T2, T3, T4, T5, T6>`
-
-```csharp
-public struct UniRx.Tuple<T1, T2, T3, T4, T5, T6>
-    : IStructuralEquatable, IStructuralComparable, IComparable, ITuple, IEquatable<Tuple<T1, T2, T3, T4, T5, T6>>
-
-```
-
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `T1` | Item1 |  | 
-| `T2` | Item2 |  | 
-| `T3` | Item3 |  | 
-| `T4` | Item4 |  | 
-| `T5` | Item5 |  | 
-| `T6` | Item6 |  | 
-
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Boolean` | Equals(`Object` obj) |  | 
-| `Boolean` | Equals(`Tuple<T1, T2, T3, T4, T5, T6>` other) |  | 
-| `Int32` | GetHashCode() |  | 
-| `String` | ToString() |  | 
-
-
-## `Tuple<T1, T2, T3, T4, T5, T6, T7>`
-
-```csharp
-public struct UniRx.Tuple<T1, T2, T3, T4, T5, T6, T7>
-    : IStructuralEquatable, IStructuralComparable, IComparable, ITuple, IEquatable<Tuple<T1, T2, T3, T4, T5, T6, T7>>
-
-```
-
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `T1` | Item1 |  | 
-| `T2` | Item2 |  | 
-| `T3` | Item3 |  | 
-| `T4` | Item4 |  | 
-| `T5` | Item5 |  | 
-| `T6` | Item6 |  | 
-| `T7` | Item7 |  | 
-
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Boolean` | Equals(`Object` obj) |  | 
-| `Boolean` | Equals(`Tuple<T1, T2, T3, T4, T5, T6, T7>` other) |  | 
-| `Int32` | GetHashCode() |  | 
-| `String` | ToString() |  | 
-
-
-## `Tuple<T1, T2, T3, T4, T5, T6, T7, TRest>`
-
-```csharp
-public class UniRx.Tuple<T1, T2, T3, T4, T5, T6, T7, TRest>
-    : IStructuralEquatable, IStructuralComparable, IComparable, ITuple, IEquatable<Tuple<T1, T2, T3, T4, T5, T6, T7, TRest>>
-
-```
-
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `T1` | Item1 |  | 
-| `T2` | Item2 |  | 
-| `T3` | Item3 |  | 
-| `T4` | Item4 |  | 
-| `T5` | Item5 |  | 
-| `T6` | Item6 |  | 
-| `T7` | Item7 |  | 
-| `TRest` | Rest |  | 
-
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Boolean` | Equals(`Object` obj) |  | 
-| `Boolean` | Equals(`Tuple<T1, T2, T3, T4, T5, T6, T7, TRest>` other) |  | 
-| `Int32` | GetHashCode() |  | 
-| `String` | ToString() |  | 
+| `Boolean` | Equals(`Timestamped<T>` other) | Determines whether the current Timestamped&lt;T&gt; value has the same Value and Timestamp as a specified Timestamped&lt;T&gt; value. | 
+| `Boolean` | Equals(`Object` obj) | Determines whether the current Timestamped&lt;T&gt; value has the same Value and Timestamp as a specified Timestamped&lt;T&gt; value. | 
+| `Int32` | GetHashCode() | Returns the hash code for the current Timestamped&lt;T&gt; value. | 
+| `String` | ToString() | Returns a string representation of the current Timestamped&lt;T&gt; value. | 
 
 
 ## `Unit`
@@ -3094,6 +2693,22 @@ Static Properties
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Unit` | Default |  | 
+
+
+## `UniTaskObservableExtensions`
+
+```csharp
+public static class UniRx.UniTaskObservableExtensions
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IObservable<T>` | ToObservable(this `UniTask<T>` task) |  | 
+| `IObservable<Unit>` | ToObservable(this `UniTask` task) |  | 
+| `UniTask<T>` | ToUniTask(this `IObservable<T>` source, `CancellationToken` cancellationToken = null, `Boolean` useFirstValue = False) |  | 
 
 
 ## `UnityEqualityComparer`
@@ -3186,7 +2801,7 @@ Static Methods
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.Vector2ReactiveProperty
-    : ReactiveProperty<Vector2>, IReactiveProperty<Vector2>, IReadOnlyReactiveProperty<Vector2>, IObservable<Vector2>, IDisposable, IOptimizedObservable<Vector2>
+    : ReactiveProperty<Vector2>, IReactiveProperty<Vector2>, IReadOnlyReactiveProperty<Vector2>, IObservable<Vector2>, IDisposable, IOptimizedObservable<Vector2>, IObserverLinkedList<Vector2>
 
 ```
 
@@ -3202,7 +2817,7 @@ Properties
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.Vector3ReactiveProperty
-    : ReactiveProperty<Vector3>, IReactiveProperty<Vector3>, IReadOnlyReactiveProperty<Vector3>, IObservable<Vector3>, IDisposable, IOptimizedObservable<Vector3>
+    : ReactiveProperty<Vector3>, IReactiveProperty<Vector3>, IReadOnlyReactiveProperty<Vector3>, IObservable<Vector3>, IDisposable, IOptimizedObservable<Vector3>, IObserverLinkedList<Vector3>
 
 ```
 
@@ -3218,7 +2833,7 @@ Properties
 Inspectable ReactiveProperty.
 ```csharp
 public class UniRx.Vector4ReactiveProperty
-    : ReactiveProperty<Vector4>, IReactiveProperty<Vector4>, IReadOnlyReactiveProperty<Vector4>, IObservable<Vector4>, IDisposable, IOptimizedObservable<Vector4>
+    : ReactiveProperty<Vector4>, IReactiveProperty<Vector4>, IReadOnlyReactiveProperty<Vector4>, IObservable<Vector4>, IDisposable, IOptimizedObservable<Vector4>, IObserverLinkedList<Vector4>
 
 ```
 

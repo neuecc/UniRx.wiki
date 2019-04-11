@@ -18,7 +18,7 @@ object b = "hoge";
 Interlocked.CompareExchange(ref b, "hugahuga", "hoge");
 ```
 
-We can't use Interlocked.ComapreExchange[T]. (wrapper native-to-managed) exception needs MonoPInvokeCallback(see:[Unity TroubleShooting](http://docs.unity3d.com/Manual/TroubleShootingIPhone.html)), but Interlocked.CompareExchange[T] is internal, it's in mscorlib.dll. Alterenate, we can use Interlocked.CompareExchange(object).
+We can't use Interlocked.CompareExchange[T]. (wrapper native-to-managed) exception needs MonoPInvokeCallback(see:[Unity TroubleShooting](http://docs.unity3d.com/Manual/TroubleShootingIPhone.html)), but Interlocked.CompareExchange[T] is internal, it's in mscorlib.dll. Alterenate, we can use Interlocked.CompareExchange(object).
 
 Interface + GenericsMethod + Struct
 ---
